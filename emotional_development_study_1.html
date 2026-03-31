@@ -1,0 +1,1204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Emotional Development & Attachment — Study Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #f7f3eb;
+    --warm-white: #fdfaf4;
+    --ink: #1c1a18;
+    --ink-light: #5a5450;
+    --ink-faint: #a09890;
+    --rust: #c05a2a;
+    --rust-light: #e8c4aa;
+    --rust-faint: #f5ebe2;
+    --teal: #2a6b6b;
+    --teal-light: #b8d8d8;
+    --teal-faint: #e6f0f0;
+    --gold: #b88a3a;
+    --gold-light: #f0dfa8;
+    --gold-faint: #faf5e8;
+    --sage: #6a8a5a;
+    --sage-faint: #edf2e8;
+    --plum: #7a4a6a;
+    --plum-faint: #f2eaf0;
+    --border: #dcd4c8;
+    --shadow: rgba(28,26,24,0.08);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ─── HEADER ─── */
+  header {
+    background: var(--ink);
+    color: var(--cream);
+    padding: 28px 40px 24px;
+    display: flex; align-items: flex-start; gap: 24px;
+    border-bottom: 4px solid var(--rust);
+  }
+  .header-badge {
+    background: var(--rust);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    padding: 5px 10px;
+    border-radius: 3px;
+    white-space: nowrap;
+    margin-top: 5px;
+  }
+  .header-text h1 {
+    font-family: 'Libre Baskerville', serif;
+    font-size: 26px;
+    line-height: 1.2;
+    color: #fff;
+  }
+  .header-text p {
+    font-size: 13px;
+    color: var(--ink-faint);
+    margin-top: 5px;
+    font-style: italic;
+  }
+
+  /* ─── NAV TABS ─── */
+  nav {
+    background: var(--warm-white);
+    border-bottom: 1px solid var(--border);
+    display: flex; gap: 0;
+    padding: 0 32px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .tab-btn {
+    background: none; border: none; cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px; font-weight: 500;
+    color: var(--ink-light);
+    padding: 14px 20px;
+    border-bottom: 3px solid transparent;
+    white-space: nowrap;
+    transition: all .2s;
+    letter-spacing: .01em;
+  }
+  .tab-btn:hover { color: var(--rust); }
+  .tab-btn.active { color: var(--rust); border-bottom-color: var(--rust); font-weight: 600; }
+
+  /* ─── PANELS ─── */
+  .panel { display: none; padding: 36px 40px; max-width: 1100px; margin: 0 auto; }
+  .panel.active { display: block; }
+
+  /* ─── HOME / OVERVIEW ─── */
+  .overview-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-bottom: 32px; }
+  .stat-card {
+    background: var(--warm-white);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px 24px;
+    text-align: center;
+  }
+  .stat-card .num {
+    font-family: 'Libre Baskerville', serif;
+    font-size: 42px; color: var(--rust); line-height: 1;
+  }
+  .stat-card .lbl { font-size: 12px; color: var(--ink-light); margin-top: 5px; letter-spacing: .05em; text-transform: uppercase; }
+
+  .branch-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  .branch-card {
+    background: var(--warm-white);
+    border: 1px solid var(--border);
+    border-radius: 10px; padding: 18px 20px;
+    border-left: 4px solid;
+    cursor: pointer; transition: transform .15s, box-shadow .15s;
+  }
+  .branch-card:hover { transform: translateY(-2px); box-shadow: 0 6px 20px var(--shadow); }
+  .branch-card h3 { font-family: 'Libre Baskerville', serif; font-size: 14px; margin-bottom: 6px; }
+  .branch-card p { font-size: 12px; color: var(--ink-light); line-height: 1.6; }
+  .branch-card .cnt { font-size: 11px; font-weight: 600; opacity: .7; margin-top: 8px; }
+  .b1 { border-left-color: var(--rust); }
+  .b2 { border-left-color: var(--teal); }
+  .b3 { border-left-color: var(--plum); }
+  .b4 { border-left-color: var(--gold); }
+  .b5 { border-left-color: var(--sage); }
+  .b6 { border-left-color: var(--ink-light); }
+
+  /* ─── FLASHCARDS ─── */
+  .card-controls {
+    display: flex; align-items: center; gap: 14px; margin-bottom: 24px; flex-wrap: wrap;
+  }
+  .filter-select, .search-input {
+    background: var(--warm-white); border: 1px solid var(--border);
+    border-radius: 6px; padding: 8px 14px; font-family: inherit; font-size: 13px; color: var(--ink);
+    outline: none;
+  }
+  .filter-select:focus, .search-input:focus { border-color: var(--rust); }
+  .search-input { flex: 1; min-width: 200px; }
+  .card-counter { font-size: 13px; color: var(--ink-light); margin-left: auto; }
+
+  .card-deck { position: relative; }
+  .flashcard {
+    background: var(--warm-white);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 4px 20px var(--shadow);
+    margin-bottom: 16px;
+    cursor: pointer;
+    transition: box-shadow .2s;
+  }
+  .flashcard:hover { box-shadow: 0 8px 30px var(--shadow); }
+  .card-header {
+    display: flex; align-items: flex-start; gap: 16px;
+    padding: 20px 24px 16px;
+    border-bottom: 1px solid var(--border);
+  }
+  .card-num {
+    font-family: 'Libre Baskerville', serif;
+    font-size: 28px; color: var(--border);
+    line-height: 1; flex-shrink: 0; min-width: 36px;
+  }
+  .card-title { font-family: 'Libre Baskerville', serif; font-size: 17px; line-height: 1.3; }
+  .branch-tag {
+    font-size: 10px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase;
+    padding: 3px 8px; border-radius: 3px; margin-top: 6px; display: inline-block;
+  }
+  .card-body { padding: 20px 24px; }
+  .card-section { margin-bottom: 16px; }
+  .card-section:last-child { margin-bottom: 0; }
+  .section-label {
+    font-size: 10px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase;
+    margin-bottom: 5px; display: flex; align-items: center; gap: 7px;
+  }
+  .section-label::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+  .card-section p { font-size: 13.5px; line-height: 1.75; color: var(--ink); }
+
+  .exam-q {
+    background: var(--gold-faint);
+    border-left: 3px solid var(--gold);
+    border-radius: 0 6px 6px 0;
+    padding: 12px 16px; font-size: 13px;
+    font-style: italic; color: var(--ink);
+    line-height: 1.6;
+  }
+  .model-answer {
+    background: var(--teal-faint);
+    border-radius: 8px;
+    padding: 14px 16px; font-size: 13px; line-height: 1.75;
+    display: none;
+  }
+  .reveal-btn {
+    background: none; border: 1px solid var(--teal);
+    color: var(--teal); border-radius: 6px;
+    padding: 7px 16px; font-family: inherit; font-size: 12px;
+    font-weight: 600; cursor: pointer; margin-top: 10px;
+    transition: all .15s; letter-spacing: .03em;
+  }
+  .reveal-btn:hover { background: var(--teal); color: #fff; }
+
+  .collapse-btn {
+    background: none; border: none; cursor: pointer;
+    font-size: 12px; color: var(--ink-faint); padding: 4px 8px;
+    font-family: inherit; font-weight: 500;
+    transition: color .15s;
+  }
+  .collapse-btn:hover { color: var(--rust); }
+  .card-collapsed .card-body { display: none; }
+
+  /* ─── QUIZ ─── */
+  .quiz-setup {
+    background: var(--warm-white); border: 1px solid var(--border);
+    border-radius: 14px; padding: 32px; text-align: center;
+  }
+  .quiz-setup h2 { font-family: 'Libre Baskerville', serif; font-size: 22px; margin-bottom: 10px; }
+  .quiz-setup p { color: var(--ink-light); font-size: 14px; margin-bottom: 24px; }
+  .quiz-options { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; margin-bottom: 24px; }
+  .quiz-option {
+    background: var(--cream); border: 2px solid var(--border);
+    border-radius: 8px; padding: 14px 22px; cursor: pointer;
+    font-family: inherit; font-size: 14px; color: var(--ink);
+    transition: all .15s;
+  }
+  .quiz-option:hover { border-color: var(--rust); }
+  .quiz-option.selected { border-color: var(--rust); background: var(--rust-faint); font-weight: 600; }
+  .start-btn {
+    background: var(--rust); color: #fff; border: none;
+    padding: 12px 36px; border-radius: 8px; font-family: inherit;
+    font-size: 15px; font-weight: 600; cursor: pointer; transition: background .15s;
+  }
+  .start-btn:hover { background: #a04a20; }
+
+  .quiz-active { display: none; }
+  .q-progress-bar {
+    background: var(--border); border-radius: 3px; height: 5px; margin-bottom: 24px;
+  }
+  .q-progress-fill {
+    background: var(--rust); height: 100%; border-radius: 3px; transition: width .4s;
+  }
+  .q-meta { font-size: 12px; color: var(--ink-light); margin-bottom: 8px; display: flex; justify-content: space-between; }
+  .q-card {
+    background: var(--warm-white); border: 1px solid var(--border);
+    border-radius: 14px; padding: 28px 32px;
+    box-shadow: 0 4px 20px var(--shadow);
+  }
+  .q-branch-tag {
+    font-size: 10px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
+    margin-bottom: 14px; display: inline-block;
+  }
+  .q-question {
+    font-family: 'Libre Baskerville', serif;
+    font-size: 17px; line-height: 1.55; margin-bottom: 24px; font-style: italic;
+  }
+  .q-hint { display: none; background: var(--gold-faint); border-radius: 8px; padding: 14px; font-size: 13px; line-height: 1.7; margin-bottom: 16px; }
+  .q-answer { display: none; background: var(--teal-faint); border-radius: 8px; padding: 16px; font-size: 13px; line-height: 1.75; margin-bottom: 16px; }
+  .q-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+  .q-btn {
+    border: 1px solid var(--border); background: var(--cream); color: var(--ink);
+    padding: 9px 20px; border-radius: 7px; font-family: inherit; font-size: 13px;
+    font-weight: 500; cursor: pointer; transition: all .15s;
+  }
+  .q-btn:hover { border-color: var(--ink); }
+  .q-btn.primary { background: var(--teal); color: #fff; border-color: var(--teal); }
+  .q-btn.primary:hover { background: var(--teal); filter: brightness(0.9); }
+  .q-btn.correct { background: var(--sage-faint); border-color: var(--sage); color: var(--sage); }
+  .q-btn.wrong { background: var(--rust-faint); border-color: var(--rust); color: var(--rust); }
+  .q-score {
+    display: none; text-align: center; background: var(--warm-white);
+    border: 1px solid var(--border); border-radius: 14px; padding: 40px;
+  }
+  .q-score h2 { font-family: 'Libre Baskerville', serif; font-size: 26px; margin-bottom: 10px; }
+  .q-score .big { font-size: 56px; font-family: 'Libre Baskerville', serif; color: var(--rust); line-height: 1; margin: 16px 0; }
+
+  /* ─── MISTAKES ─── */
+  .mistake-card {
+    background: var(--warm-white); border: 1px solid var(--border);
+    border-left: 5px solid var(--rust);
+    border-radius: 0 10px 10px 0; padding: 20px 24px; margin-bottom: 14px;
+  }
+  .mistake-card h3 { font-size: 14px; font-weight: 600; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+  .mistake-section { margin-bottom: 12px; }
+  .mistake-section:last-child { margin-bottom: 0; }
+  .mistake-label { font-size: 10px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-faint); margin-bottom: 4px; }
+  .why-text { font-size: 13px; line-height: 1.7; color: var(--ink-light); font-style: italic; }
+  .correction-text { font-size: 13px; line-height: 1.75; color: var(--ink); }
+  .correction-text strong { color: var(--teal); }
+
+  /* ─── TIMELINE ─── */
+  .timeline-wrapper { overflow-x: auto; padding-bottom: 12px; }
+  .timeline { position: relative; }
+  .timeline-row {
+    display: flex; gap: 0; border-bottom: 1px solid var(--border);
+    transition: background .15s;
+  }
+  .timeline-row:hover { background: var(--rust-faint); }
+  .timeline-row:first-child { background: var(--ink) !important; color: var(--cream); }
+  .tl-age, .tl-milestone, .tl-sig {
+    padding: 12px 16px; font-size: 13px; line-height: 1.6;
+  }
+  .tl-age { width: 110px; font-weight: 600; flex-shrink: 0; border-right: 1px solid var(--border); }
+  .tl-milestone { flex: 2; border-right: 1px solid var(--border); color: var(--ink); }
+  .tl-sig { flex: 1; color: var(--ink-light); font-size: 12px; }
+  .timeline-row:first-child .tl-age,
+  .timeline-row:first-child .tl-milestone,
+  .timeline-row:first-child .tl-sig {
+    font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+    color: var(--cream); opacity: .7;
+  }
+
+  /* ─── COMPARISON TABLE ─── */
+  .compare-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .compare-table th {
+    background: var(--ink); color: var(--cream);
+    padding: 11px 14px; font-size: 11px;
+    font-weight: 700; letter-spacing: .08em; text-transform: uppercase; text-align: left;
+  }
+  .compare-table td { padding: 11px 14px; border-bottom: 1px solid var(--border); line-height: 1.6; vertical-align: top; }
+  .compare-table tr:nth-child(even) td { background: var(--cream); }
+  .compare-table tr:hover td { background: var(--teal-faint); }
+
+  /* ─── SECTION HEADINGS ─── */
+  .section-heading {
+    font-family: 'Libre Baskerville', serif;
+    font-size: 19px; margin-bottom: 20px; padding-bottom: 10px;
+    border-bottom: 2px solid var(--border);
+    display: flex; align-items: center; gap: 12px;
+  }
+  .section-heading span { font-size: 13px; color: var(--ink-light); font-family: 'DM Sans', sans-serif; font-style: italic; font-weight: 400; }
+
+  /* ─── UTILITY ─── */
+  .pill { display: inline-block; padding: 2px 9px; border-radius: 20px; font-size: 11px; font-weight: 600; }
+  .tag-b1 { background: var(--rust-faint); color: var(--rust); }
+  .tag-b2 { background: var(--teal-faint); color: var(--teal); }
+  .tag-b3 { background: var(--plum-faint); color: var(--plum); }
+  .tag-b4 { background: var(--gold-faint); color: var(--gold); }
+  .tag-b5 { background: var(--sage-faint); color: var(--sage); }
+  .tag-b6 { background: var(--rust-faint); color: var(--ink-light); }
+  .tag-extra { background: #f0eaf5; color: #7a4a6a; }
+
+  .empty-state { text-align: center; padding: 48px; color: var(--ink-faint); font-size: 15px; }
+
+  @media (max-width: 700px) {
+    header { padding: 20px; flex-wrap: wrap; }
+    .panel { padding: 24px 20px; }
+    .overview-grid { grid-template-columns: repeat(2, 1fr); }
+    .branch-grid { grid-template-columns: 1fr; }
+    .card-header { flex-direction: column; gap: 6px; }
+  }
+
+  /* ─── SCROLLBAR ─── */
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: var(--cream); }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-badge">Leman &amp; Bremner (2019)</div>
+  <div class="header-text">
+    <h1>Emotional Development &amp; Attachment</h1>
+    <p>Chapter 7 · Developmental Psychology, 2nd Edition · Master Study Guide</p>
+  </div>
+</header>
+
+<nav>
+  <button class="tab-btn active" onclick="showTab('overview')">🏠 Overview</button>
+  <button class="tab-btn" onclick="showTab('flashcards')">📋 Flashcards (50)</button>
+  <button class="tab-btn" onclick="showTab('quiz')">🎯 Quiz</button>
+  <button class="tab-btn" onclick="showTab('mistakes')">⚠️ Mistakes (10)</button>
+  <button class="tab-btn" onclick="showTab('timeline')">📅 Timeline</button>
+  <button class="tab-btn" onclick="showTab('compare')">⚖️ Comparisons</button>
+</nav>
+
+<!-- ═══════════════ OVERVIEW ═══════════════ -->
+<div class="panel active" id="panel-overview">
+  <div class="overview-grid">
+    <div class="stat-card"><div class="num">50</div><div class="lbl">Concept Cards</div></div>
+    <div class="stat-card"><div class="num">6</div><div class="lbl">Theory Branches</div></div>
+    <div class="stat-card"><div class="num">10</div><div class="lbl">Exam Pitfalls</div></div>
+  </div>
+
+  <h2 class="section-heading">Mind Map Branches <span>click a branch to filter flashcards</span></h2>
+  <div class="branch-grid">
+    <div class="branch-card b1" onclick="filterBranch(1)">
+      <h3>Branch 1 · Theoretical Perspectives</h3>
+      <p>Genetic-maturational · Learning · Functionalist · How each explains emotional development</p>
+      <div class="cnt">📋 Cards 1–6</div>
+    </div>
+    <div class="branch-card b2" onclick="filterBranch(2)">
+      <h3>Branch 2 · Primary Emotions</h3>
+      <p>Smiling (reflex → social → Duchenne) · Laughter · Fear · Anger · Sadness</p>
+      <div class="cnt">📋 Cards 7–16</div>
+    </div>
+    <div class="branch-card b3" onclick="filterBranch(3)">
+      <h3>Branch 3 · Secondary (Self-Conscious) Emotions</h3>
+      <p>Pride · Shame · Guilt · Jealousy · Embarrassment · Role of self-awareness</p>
+      <div class="cnt">📋 Cards 17–22</div>
+    </div>
+    <div class="branch-card b4" onclick="filterBranch(4)">
+      <h3>Branch 4 · Emotional Understanding &amp; Regulation</h3>
+      <p>Regulation · Display rules · Emotional scripts · Harter's stages · Recognition</p>
+      <div class="cnt">📋 Cards 23–29</div>
+    </div>
+    <div class="branch-card b5" onclick="filterBranch(5)">
+      <h3>Branch 5 · Individual &amp; Social Influences</h3>
+      <p>Temperament · Chess &amp; Thomas · Denham · Gottman coaching · Culture &amp; gender</p>
+      <div class="cnt">📋 Cards 30–40</div>
+    </div>
+    <div class="branch-card b6" onclick="filterBranch(0)">
+      <h3>Additional Key Concepts</h3>
+      <p>Chronology · 2nd-order representations · EI · Health · Still-face · Morris et al.</p>
+      <div class="cnt">📋 Cards 41–50</div>
+    </div>
+  </div>
+
+  <div style="margin-top:28px; padding: 18px 22px; background: var(--gold-faint); border-radius:10px; border-left: 4px solid var(--gold);">
+    <div style="font-weight:600; font-size:13px; margin-bottom:6px;">📌 Scope Note</div>
+    <div style="font-size:13px; color:var(--ink-light); line-height:1.7;">This guide covers pages 166–183 (Early Emotional Development through Family/Peer Influences). The <strong>Attachment section (pp. 184–202)</strong> — Bowlby, Ainsworth, Strange Situation — is referenced in Branch 6 but requires additional materials from the full chapter.</div>
+  </div>
+</div>
+
+<!-- ═══════════════ FLASHCARDS ═══════════════ -->
+<div class="panel" id="panel-flashcards">
+  <div class="card-controls">
+    <select class="filter-select" onchange="filterCards()" id="branch-filter">
+      <option value="0">All Branches</option>
+      <option value="1">Branch 1 · Theoretical</option>
+      <option value="2">Branch 2 · Primary Emotions</option>
+      <option value="3">Branch 3 · Secondary Emotions</option>
+      <option value="4">Branch 4 · Understanding &amp; Regulation</option>
+      <option value="5">Branch 5 · Social Influences</option>
+      <option value="6">Cards 41–50 · Additional</option>
+    </select>
+    <input type="text" class="search-input" placeholder="Search concepts, researchers, terms…" oninput="searchCards()" id="search-input">
+    <div class="card-counter" id="card-counter">50 cards</div>
+    <button class="q-btn" onclick="revealAll()" style="white-space:nowrap">Reveal All Answers</button>
+    <button class="q-btn" onclick="hideAll()" style="white-space:nowrap">Hide All</button>
+  </div>
+
+  <div id="cards-container"></div>
+</div>
+
+<!-- ═══════════════ QUIZ ═══════════════ -->
+<div class="panel" id="panel-quiz">
+  <div class="quiz-setup" id="quiz-setup">
+    <h2>Exam Practice Quiz</h2>
+    <p>Test yourself on exam-style questions from any branch of the material.</p>
+    <div style="font-size:13px;color:var(--ink-light);margin-bottom:18px;">Select branch:</div>
+    <div class="quiz-options">
+      <button class="quiz-option selected" data-branch="0">All Branches</button>
+      <button class="quiz-option" data-branch="1">Theoretical</button>
+      <button class="quiz-option" data-branch="2">Primary Emotions</button>
+      <button class="quiz-option" data-branch="3">Secondary Emotions</button>
+      <button class="quiz-option" data-branch="4">Regulation</button>
+      <button class="quiz-option" data-branch="5">Social Influences</button>
+    </div>
+    <button class="start-btn" onclick="startQuiz()">Start Quiz</button>
+  </div>
+
+  <div class="quiz-active" id="quiz-active">
+    <div id="q-meta" class="q-meta"><span id="q-num"></span><span id="q-score-live"></span></div>
+    <div class="q-progress-bar"><div class="q-progress-fill" id="q-bar"></div></div>
+    <div class="q-card" id="q-card">
+      <div class="q-branch-tag" id="q-branch-tag"></div>
+      <div class="q-question" id="q-question"></div>
+      <div class="q-hint" id="q-hint"></div>
+      <div class="q-answer" id="q-answer"></div>
+      <div class="q-actions" id="q-actions"></div>
+    </div>
+  </div>
+
+  <div class="q-score" id="q-score">
+    <div style="font-size:40px">🎓</div>
+    <h2>Quiz Complete!</h2>
+    <div class="big" id="q-final-score"></div>
+    <p id="q-verdict" style="font-size:15px;color:var(--ink-light);margin:10px 0 24px;"></p>
+    <button class="start-btn" onclick="resetQuiz()">Try Again</button>
+  </div>
+</div>
+
+<!-- ═══════════════ MISTAKES ═══════════════ -->
+<div class="panel" id="panel-mistakes">
+  <h2 class="section-heading">Common Exam Mistakes <span>10 high-frequency student errors</span></h2>
+  <div id="mistakes-container"></div>
+</div>
+
+<!-- ═══════════════ TIMELINE ═══════════════ -->
+<div class="panel" id="panel-timeline">
+  <h2 class="section-heading">Emotional Development Chronology <span>Kopp (1994); Sroufe (1996); Saarni et al. (2006)</span></h2>
+  <div style="font-size:13px;color:var(--ink-light);margin-bottom:18px;font-style:italic;">Note: ages represent overall trends. Individual variation is large.</div>
+  <div class="timeline-wrapper">
+    <div class="timeline" id="timeline-container"></div>
+  </div>
+</div>
+
+<!-- ═══════════════ COMPARE ═══════════════ -->
+<div class="panel" id="panel-compare">
+  <h2 class="section-heading">Key Concept Comparisons <span>Exam discriminators — highest-yield pair contrasts</span></h2>
+  <div id="compare-container"></div>
+</div>
+
+<script>
+// ════════════════════════════════════════
+//  DATA
+// ════════════════════════════════════════
+
+const CARDS = [
+  {id:1,branch:1,title:"Emotion (definition)",
+   def:"A subjective reaction that is (a) experienced as pleasant or unpleasant, (b) accompanied by physiological arousal, (c) often communicated to others deliberately or unintentionally.",
+   exp:"Emotions serve multiple functions: they signal internal states to others, motivate behaviour, support social relationships, and enable environmental adaptation. They are central to both intellectual development and mental health.",
+   ex:"A crying infant signals hunger or discomfort; a smiling baby signals pleasure — both trigger caregiver responses that ensure survival.",
+   examQ:"What are the four defining characteristics of emotion according to Leman & Bremner?",
+   model:"Emotions are (a) subjective reactions to the environment; (b) experienced as pleasant or unpleasant; (c) accompanied by physiological arousal; (d) often communicated to others, deliberately or unintentionally. Their functions include communicating internal states, regulating social interactions, and promoting adaptation."},
+
+  {id:2,branch:1,title:"Genetic-Maturational Perspective",
+   def:"A theoretical view proposing that emotions are products of biology; individual differences in emotional reactivity and regulation are primarily determined by genetic inheritance and physical maturation.",
+   exp:"Evidence comes from twin studies showing identical twins are more similar than fraternal twins in the timing of first smiles, fear reactions to strangers, and degree of behavioural inhibition. The onset of smiling at ~6 weeks (conceptual age) regardless of birth prematurity supports a biological clock.",
+   ex:"Premature infants (born at 34 weeks) do not smile until 12 weeks after birth — which is 46 weeks since conception — the same conceptual age as full-term infants.",
+   examQ:"What evidence supports the genetic-maturational perspective on emotional development?",
+   model:"Twin studies show identical twins are more similar than fraternal twins in first smile timing (Plomin et al., 1997) and fear reactions to strangers (Robinson et al., 1992). Premature infant smiling onset (Dittrichova, 1969) is tied to conceptual age (46 weeks), not time since birth, pointing to biological maturation. Most researchers agree the interplay of genetics AND environment best explains emotional timing."},
+
+  {id:3,branch:1,title:"Learning Perspective on Emotion",
+   def:"A view emphasizing that individual differences in emotional expression arise through reinforcement, punishment, and observational learning rather than biology alone.",
+   exp:"Parents shape children's emotional displays by rewarding certain expressions and discouraging others. Children learn fears through operant conditioning (painful fall after climbing) and vicarious conditioning (watching mother react fearfully).",
+   ex:"Studies show 3-month-olds increase smiling when their smiles are reinforced by familiar caregivers but not by responsive strangers (Wahler, 1967).",
+   examQ:"How does the learning perspective explain individual differences in children's emotional expressions?",
+   model:"The learning perspective argues that parents differentially reinforce or discourage emotional displays. Parents who enthusiastically respond to a smiling baby increase that baby's smiling rate (Denham et al., 2007). Children also acquire fears through operant conditioning and observational learning (Bandura, 1989)."},
+
+  {id:4,branch:1,title:"Functionalist Perspective on Emotion",
+   def:"A view that emotions serve adaptive functions by helping individuals achieve goals, regulate behaviour, and maintain social relationships; emphasizes the role of social context in shaping emotional expression.",
+   exp:"Unlike purely biological or learning views, the functionalist perspective integrates both, stressing that emotions arise in social contexts. Past experiences shape future emotional responses. Social cues from others regulate emotional perceptions.",
+   ex:"When a potential friend smiles in response to your conversation, you feel happy and continue. If they frown, you may stop — your emotional state is directly regulated by the social context.",
+   examQ:"How does the functionalist perspective differ from the genetic-maturational and learning perspectives?",
+   model:"The functionalist perspective (Saarni et al., 2006) holds that emotions serve goal-achievement and adaptation, and that social context critically regulates emotional experience. Unlike the genetic-maturational view (biology focus) and learning view (conditioning focus), the functionalist view integrates both while highlighting the dynamic role of social relationships."},
+
+  {id:5,branch:1,title:"Primary vs Secondary Emotions",
+   def:"Primary emotions (fear, joy, disgust, surprise, sadness, interest) emerge early and do not require self-reflection. Secondary (self-conscious) emotions (pride, shame, guilt, jealousy, embarrassment) emerge later and depend on self-awareness and awareness of others' reactions.",
+   exp:"This distinction is fundamental: primary emotions are universal, appear in infancy, and do not require cognitive self-evaluation. Secondary emotions require a theory of self and emerge toward the middle of the second year.",
+   ex:"A 3-month-old crying when hungry (primary distress) vs. a 3-year-old blushing with shame after being caught in a lie (secondary shame — requires knowing one has violated a standard).",
+   examQ:"What distinguishes primary emotions from secondary (self-conscious) emotions?",
+   model:"Primary emotions (fear, joy, disgust, surprise, sadness, interest) emerge early, do not require introspection, and appear to be universal. Secondary emotions (pride, shame, guilt, jealousy, embarrassment) emerge later, rely on self-awareness, and depend on understanding how others react to one's actions (Lewis, 1998; Saarni et al., 2006). Secondary emotions only become prominent in the second year of life and beyond."},
+
+  {id:6,branch:1,title:"MAX Coding System",
+   def:"The Maximally Discriminative Facial Movement (MAX) coding system developed by Izard et al. (1995), which assigns differentiated scores to specific parts of the infant's face (lips, eyelids, forehead) to objectively assess emotional expression.",
+   exp:"Mothers' judgements of infant emotion are subject to interpretation bias. The MAX system provides an objective, standardized coding approach by training independent observers to score facial movements rather than holistically judge the 'emotion'. It is more reliable than parental report.",
+   ex:"A researcher codes whether a baby's brows are lowered, eyes widened, and mouth turned down (consistent with sadness) rather than asking 'does the baby look sad?'",
+   examQ:"Why was the MAX coding system developed and what does it improve upon?",
+   model:"The MAX coding system was developed to provide a more objective assessment of infant emotional expressions than parental judgements, which are subject to interpretation bias. Independent observers assign differentiated scores to specific parts of the face (lips, eyelids, forehead) to determine whether a particular emotion has been displayed, rather than relying on holistic impressions."},
+
+  {id:7,branch:2,title:"Reflex (Simple) Smiles",
+   def:"Spontaneous smiles that appear in newborns, unrelated to external social stimuli; they depend on the infant's internal state and are not yet social communication.",
+   exp:"Reflex smiles appear in the first weeks of life and seem linked to internal states (e.g., REM sleep). They serve an adaptive function because caregivers interpret them as signs of pleasure, which encourages caregiving and stimulation.",
+   ex:"A newborn's fleeting smile during sleep — the caregiver feels encouraged and stimulated to interact more, even though the smile reflects internal arousal rather than social pleasure.",
+   examQ:"What is the significance of reflex smiles in newborns?",
+   model:"Reflex (simple) smiles appear in newborns and depend on the infant's internal state rather than external social stimuli. They serve an adaptive function: caregivers interpret these smiles as signals of pleasure, encouraging them to cuddle, talk to, and stimulate the baby — ensuring critical caregiver attention even before genuine social smiling develops."},
+
+  {id:8,branch:2,title:"Social Smile",
+   def:"A smile that appears in response to external social stimuli (faces, voices, touch) rather than internal states; emerges between 3 and 8 weeks and signals the beginning of genuine social communication.",
+   exp:"Between 3 and 8 weeks, infants begin to smile at social stimuli. By 3 months, infants smile more selectively at familiar faces, indicating that smiling now signals social pleasure rather than mere arousal.",
+   ex:"A 6-week-old baby smiles broadly when the mother's face appears above the crib, but shows less response to an inanimate object — demonstrating selectivity toward social stimuli.",
+   examQ:"How does the social smile differ from the reflex smile, and what does its development indicate?",
+   model:"Unlike the reflex smile (spontaneous, driven by internal state), the social smile emerges between 3 and 8 weeks as a response to external social stimuli — especially human faces and voices. By 3 months, babies smile more selectively at familiar faces. The social smile marks the infant's entry into reciprocal social interaction and a developmental transition from reflexive to intentional emotional communication."},
+
+  {id:9,branch:2,title:"Duchenne Smile & Display Smile",
+   def:"Duchenne smiles involve not just an upturned mouth but also wrinkles around the eyes, signalling genuine pleasure. The display smile is a combination of the Duchenne smile and a jaw drop, characteristic of play situations.",
+   exp:"Named after the French physician Guillaume Duchenne, these smiles are reliably produced in genuine positive emotional states but not in fake or social-performance smiles. 10-year-olds can reliably distinguish Duchenne from non-Duchenne smiles (Gosselin et al., 2002).",
+   ex:"A baby's face 'lights up' with wrinkling around the eyes when the mother plays peek-a-boo — a Duchenne smile — versus a polite but eye-neutral smile when a stranger approaches.",
+   examQ:"What is a Duchenne smile and why is it developmentally significant?",
+   model:"A Duchenne smile (named after Guillaume Duchenne) involves an upturned mouth AND wrinkles around the eyes, making the whole face appear to 'light up'. It indicates genuine positive affect, as opposed to non-Duchenne smiles which involve only the mouth. Babies display more Duchenne smiles when interacting with caregivers than alone. The ability to discriminate Duchenne from non-Duchenne smiles improves with age — 9–10 year-olds are more reliable at this discrimination than 6–7 year-olds."},
+
+  {id:10,branch:2,title:"Development of Laughter",
+   def:"Laughter emerges at about 4 months; the stimuli that elicit it shift developmentally from tactile and auditory events early on to visual and social events later, and increasingly to self-generated activities.",
+   exp:"Sroufe and Wunsch (1972) found that up to 7 months, laughter is most likely in response to tactile (e.g., bouncing) and auditory stimuli. By 10–12 months, visual and social stimuli dominate. By the second year, infants laugh at activities they themselves create.",
+   ex:"A 4-month-old laughs when bounced on a knee (tactile). A 10-month-old laughs at peek-a-boo (visual/social). A 2-year-old laughs while pulling themselves to stand (self-generated mastery).",
+   examQ:"How do the stimuli that elicit laughter change during the first year of life and what does this suggest?",
+   model:"In early infancy (4–7 months), laughter is most easily elicited by tactile and auditory stimuli. From 7 months, visual and social stimuli increasingly dominate. By the end of the first year, infants laugh most in response to activities they themselves create (Sroufe, 1996). This shift reflects growing cognitive sophistication: laughter becomes linked to agency, mastery, and social participation rather than passive stimulation."},
+
+  {id:11,branch:2,title:"Stranger Wariness vs Stranger Distress",
+   def:"Sroufe (1996) distinguishes two phases: wariness (3 months) is distress at events containing both familiar and unfamiliar aspects that the infant cannot assimilate; true stranger distress/fear (7–9 months) is an immediate negative reaction to an event that has specific negative meaning.",
+   exp:"This two-phase model shows fear does not emerge fully formed — it is preceded by a more general unease. True stranger fear reflects cognitive progress: the infant now recognises that a stranger is specifically threatening.",
+   ex:"A 3-month-old shows wariness (looks away, becomes quiet) when a new adult approaches; a 9-month-old cries immediately upon seeing a stranger's face — demonstrating the transition from general wariness to specific fear.",
+   examQ:"Distinguish between stranger wariness and stranger distress according to Sroufe's model.",
+   model:"Sroufe (1996) identifies two phases: At ~3 months, infants show wariness — distress in response to events containing both familiar and unfamiliar aspects which they cannot assimilate. By 7–9 months, infants show true stranger distress — an immediate, specific negative reaction to stimuli with clear negative meaning. This reflects cognitive development: the infant moves from general discomfort about assimilation failure to emotionally meaningful fear-appraisal of specific threatening stimuli."},
+
+  {id:12,branch:2,title:"Stranger Fear: Contextual Factors (Table 7-1)",
+   def:"The amount of stranger fear an infant displays is not fixed; it is modulated by contextual factors including the setting, the infant's proximity to a familiar caregiver, the stranger's characteristics, and the degree of control the infant has.",
+   exp:"Consistent with the functionalist perspective: fear is not simply triggered by novelty but by a situational appraisal. Infants show more fear in unfamiliar settings (labs) than at home; less fear when on the mother's lap; less fear toward child-sized strangers; less fear toward active, friendly strangers.",
+   ex:"A 9-month-old screams when a passive stranger approaches in a lab, but shows no fear when the same type of person approaches in the baby's home while the mother is present.",
+   examQ:"What contextual factors increase or decrease stranger fear in infants?",
+   model:"Stranger fear is increased by: unfamiliar settings, no physical contact with the caregiver, passive/sober expression from the stranger, and low control over the situation. Fear is decreased by: familiar settings (home), proximity to the caregiver, an active/friendly smiling stranger, child-sized strangers, and positive encouraging reactions from the familiar figure. The mother's own emotional reaction to the stranger serves as a social reference."},
+
+  {id:13,branch:2,title:"Social Referencing",
+   def:"The process by which infants 'read' emotional cues from another person (usually the caregiver) to determine how to act in an uncertain or ambiguous situation.",
+   exp:"Social referencing demonstrates that even infants use others' emotional expressions as information guides for their own behaviour. From 14–22 months, infants more reliably look at the mother's face as an informative source.",
+   ex:"A 12-month-old approaches a new toy, looks back at the mother's face. If mother smiles, the baby touches the toy. If mother looks worried, the baby retreats.",
+   examQ:"Define social referencing and explain its developmental significance.",
+   model:"Social referencing is the process of using another person's emotional expression as information to guide one's own behaviour in ambiguous situations (Saarni et al., 2006). Infants as young as 12 months check their caregiver's face before acting in uncertain situations. Babies 14–22 months old are more aware than 6–9 month-olds that the caregiver's face is the key informational source (Walden, 1991). Social referencing illustrates the functionalist perspective — emotions serve a regulatory function guiding adaptive action."},
+
+  {id:14,branch:2,title:"Separation Protest (Separation Anxiety)",
+   def:"A fear response in infants, peaking at about 15 months, characterized by crying and distress when separated from a primary caregiver; present cross-culturally.",
+   exp:"Separation protest peaks at 15 months across diverse cultures (Guatemala, Botswana Kalahari, Western societies), suggesting a biologically grounded universal developmental milestone reflecting the infant's growing attachment to specific caregivers.",
+   ex:"A 15-month-old screams and runs to the door when her mother leaves for day-care, but gradually calms when the familiar day-care worker engages her.",
+   examQ:"Describe separation protest, its developmental trajectory, and its cross-cultural universality.",
+   model:"Separation protest (also called separation anxiety) peaks at approximately 15 months in response to being separated from a primary caregiver. It is cross-culturally universal — observed in Western infants and in cultures as diverse as Guatemala and the Kalahari Desert in Botswana (showing a remarkably similar developmental timetable). It reflects the formation of a specific attachment bond. Although it typically decreases in early childhood, it can reappear in modified forms (e.g., homesickness)."},
+
+  {id:15,branch:2,title:"Anger in Infants",
+   def:"Anger is a negative primary emotion that emerges reliably in facial expression from about 2.5–3 months; it is elicited by physical restraint or frustration of goal-directed behaviour.",
+   exp:"Izard et al. (1995) proposed that newborns express startle, disgust, and distress but do not reliably display anger until 2.5–3 months. By 4–7 months, 56% of infants show clear anger expressions when their arms are gently restrained.",
+   ex:"A 6-month-old offered a teething biscuit that is withdrawn just before it reaches the mouth shows a clear angry facial expression (Stenberg, Campos & Emde, 1983).",
+   examQ:"When does anger emerge in infants and what factors elicit it?",
+   model:"Infants do not reliably display anger until about 2.5–3 months (Izard, 1994, 1995). By 4–7 months, clear anger expressions emerge in response to physical restraint or frustration — 56% of infants show anger when their arms are gently restrained (Stenberg & Campos, 1989). Unlike early generalized distress, anger appears in response to specific external provocations, suggesting early-emerging goal-directedness."},
+
+  {id:16,branch:2,title:"Sadness in Infants",
+   def:"A negative primary emotion that occurs less frequently than anger; in infants, it arises in response to pain, hunger, lack of control, or breakdowns in caregiver communication.",
+   exp:"Sadness serves an evolutionary/functional role: it is an effective signal for eliciting care and comfort from adults. Key demonstration: the 'still-face' paradigm — when a usually responsive caregiver ceases responding, the infant exhibits distress and sadness.",
+   ex:"When a mother suddenly stops responding to her baby's social overtures (still-face paradigm), the infant initially increases social bids but then shows distress and sadness (Weinberg & Tronick, 1998).",
+   examQ:"What situations elicit sadness in infants and what function does it serve?",
+   model:"Sadness in infants arises in response to pain, hunger, lack of control, or breakdowns in parent-infant communication (e.g., the still-face paradigm). It occurs less frequently than anger but serves an important adaptive function: like anger, sadness elicits care and comfort from adults, which evolutionary psychologists argue promotes the infant's survival. In older infants, separation from familiar caregivers is a major trigger."},
+
+  {id:17,branch:3,title:"Secondary/Self-Conscious Emotions (Overview)",
+   def:"Emotions that rely on the development of self-awareness and awareness of others' reactions; they begin to emerge toward the middle of the second year of life.",
+   exp:"Unlike primary emotions, secondary emotions require (1) self-awareness, (2) the ability to differentiate and integrate multiple factors in a situation, and (3) a sense of personal responsibility. They include pride, shame, guilt, jealousy, and embarrassment.",
+   ex:"A toddler who succeeds at a difficult puzzle shows pride (puffed chest, upright posture) — but only because she can evaluate her own performance against a standard and feel satisfaction in her own role.",
+   examQ:"Why are secondary emotions sometimes called 'self-conscious' emotions and when do they emerge?",
+   model:"Secondary emotions are called self-conscious because their experience requires self-awareness — an understanding of oneself as a distinct individual who can be evaluated against standards. They begin to emerge toward the middle of the second year, when self-recognition and self-concept begin to develop (Tangney & Fischer, 1995; Saarni et al., 2006). Unlike primary emotions, they depend on the ability to differentiate and integrate multiple factors including the role of personal responsibility."},
+
+  {id:18,branch:3,title:"Pride vs Shame (Easy vs Difficult Task)",
+   def:"Children show pride when succeeding at difficult tasks and shame when failing easy tasks; succeeding at easy tasks produces joy but not pride; failing difficult tasks produces sadness but not shame.",
+   exp:"Lewis et al. (1992) showed 3-year-olds were more likely to express pride when succeeding at difficult tasks than easy ones. They expressed shame when failing an easy task but little shame for failing a difficult one — showing secondary emotions depend on social-evaluative context.",
+   ex:"A 3-year-old beams with pride after completing a complex puzzle (difficult task, success) but shows shame after failing a simple shape-matching task (easy task, failure).",
+   examQ:"How do pride and shame relate to task difficulty according to Lewis and colleagues?",
+   model:"Lewis et al. (1992) found that 3-year-olds were more likely to show pride after succeeding at a difficult task and shame after failing an easy task. They showed relatively little pride after easy success (eliciting only joy) and relatively little shame after hard failure (eliciting sadness). This suggests pride and shame depend on implicit standards about what one 'should' be able to do — reflecting emerging evaluative self-awareness."},
+
+  {id:19,branch:3,title:"Understanding Pride (Thompson, 1989)",
+   def:"Children's understanding of pride develops with age: 7-year-olds apply the term 'proud' to any positive outcome; 10- and 18-year-olds understand that pride requires that success result from one's own effort rather than luck.",
+   exp:"Thompson (1989) told stories about outcomes achieved by effort vs. luck to 7, 10, and 18 year olds. Only the 10 and 18 year olds understood that pride arises specifically when good outcomes stem from one's own effort.",
+   ex:"A 7-year-old says a lottery winner should feel 'proud', while a 10-year-old understands that winning a lottery doesn't warrant pride because it didn't involve personal effort.",
+   examQ:"How does children's understanding of pride change with age?",
+   model:"Thompson (1989) showed that 7-year-olds use 'proud' for any positive outcome, regardless of whether it resulted from personal effort. By 10–12 years, children understand that pride is specifically tied to personal effort and agency — luck-based successes do not warrant pride. This developmental progression reflects growing appreciation of the role of intentionality and responsibility in self-conscious emotional experience."},
+
+  {id:20,branch:3,title:"Guilt (Graham et al., 1984)",
+   def:"Guilt requires understanding personal responsibility for an outcome; it emerges clearly in middle childhood when children understand that intention — not just outcome — determines moral responsibility.",
+   exp:"Graham, Doubleday & Guarino (1984) found that 6-year-olds described themselves as feeling guilty even when harm was caused accidentally (outcome focus). 9-year-olds understood that guilt requires intentional responsibility. This mirrors Piagetian moral development (moral realism → moral relativism).",
+   ex:"A 6-year-old says 'I feel guilty' after accidentally knocking over a friend's tower; a 9-year-old correctly reasons that guilt requires having caused the harm intentionally.",
+   examQ:"How does children's understanding of guilt develop and what does this tell us about their emotional sophistication?",
+   model:"Graham et al. (1984) found 6-year-olds described feeling guilty even in accidental harm situations — suggesting guilt is linked to negative outcomes rather than responsibility. By 9 years, children understand guilt specifically requires personal intentionality. This parallels Piaget's distinction between moral realism and moral relativism. Guilt also plays an important regulatory role in moral development, motivating prosocial reparative behaviour."},
+
+  {id:21,branch:3,title:"Jealousy (Social Emotion)",
+   def:"Jealousy can occur as early as 1 year of age; it is a social emotion that occurs among three people who have important relationships, involving negative reactions (sadness, anger) when an attachment figure directs attention toward a third party.",
+   exp:"Jealousy is a triadic (three-person) emotion. Volling et al. (2002) showed that both younger (12 months) and older (2–6 years) children showed jealousy when parents played with a sibling. Cognitive understanding of emotions reduces jealous reactions in older siblings.",
+   ex:"A 12-month-old becomes distressed when the mother pays attention to a newborn sibling. A 5-year-old sibling shows angry pouting and attempts to recapture the parent's attention.",
+   examQ:"What is jealousy as a self-conscious emotion and how does its expression change with age?",
+   model:"Jealousy is a social emotion occurring among three people who have established relationships. Signs appear as early as 1 year (Case et al., 1988). Expression changes with development: younger children (12 months) show generalized distress; older children (2–6 years) show sadness and anger (Volling et al., 2002). Cognitive understanding of emotions in older children can moderate jealous reactions."},
+
+  {id:22,branch:3,title:"Shame vs Embarrassment",
+   def:"Both involve self-conscious negative evaluation but differ: shame typically involves a global negative self-evaluation ('I am bad') in response to violating a standard; embarrassment involves heightened self-consciousness in social contexts (e.g., being the centre of attention) and does not necessarily imply moral failure.",
+   exp:"Shame emerges around 18–30 months and involves intense self-exposure and a desire to hide. Embarrassment can involve exposure without moral failure (e.g., being praised unexpectedly). Both require self-awareness.",
+   ex:"A child who cheats and is caught feels shame (global self-condemnation) vs. a child who unexpectedly wins a prize and blushes with embarrassment (self-consciousness without wrongdoing).",
+   examQ:"How are shame and embarrassment similar and different?",
+   model:"Both are self-conscious secondary emotions requiring self-awareness and sensitivity to others' evaluations. Shame typically involves a global negative self-evaluation in response to having violated a standard — it produces a desire to hide or disappear. Embarrassment involves heightened social self-consciousness and can occur without a sense of wrongdoing (e.g., being unexpectedly praised). Both emerge in the second year of life as self-awareness develops."},
+
+  {id:23,branch:4,title:"Emotional Regulation",
+   def:"The process of managing the experience and expression of one's emotions; it develops from reflexive, externally supported strategies in infancy to more deliberate, self-directed strategies in older children.",
+   exp:"Even newborns show precursors of regulation (e.g., thumb-sucking). By 6 months, infants look away or become fussy when stressed. By 18 months, they use self-soothing and distraction. Good emotional regulation in preschool predicts less externalizing behaviour in kindergarten (Fox & Calkins, 2003).",
+   ex:"A 6-month-old looks away to manage overstimulation. An 18-month-old rubs a comfort blanket to soothe distress. A 10-year-old distracts herself with a book when upset.",
+   examQ:"Describe the development of emotional regulation from infancy through middle childhood.",
+   model:"Emotional regulation develops from unintentional self-soothing (e.g., thumb-sucking in newborns) through increasingly deliberate strategies. By 6 months, infants use gaze aversion and fussiness. By 18 months, self-soothing and distraction are more intentional. As children become toddlers and preschoolers, parents impose greater regulation demands, and children's expressions become less frequent, less intense, and more controlled (LaFreniere, 2000). Good regulation abilities in preschool predict lower aggression and better adjustment in kindergarten (Fox & Calkins, 2003)."},
+
+  {id:24,branch:4,title:"Emotional Display Rules",
+   def:"Cultural and social norms that dictate which emotions are appropriate to show, in which situations, and to which audiences; children learn to separate their visible expression from their inner experience.",
+   exp:"Children as young as 2 show some understanding of display rules (Lewis & Michaelson, 1985). By 8–10 years, children learn to smile when unhappy, feign distress not really felt, or mask amusement (Garner & Power, 1996). Crucially, children learn display rules before they are proficient regulators — knowledge precedes skill (Saarni, 1999).",
+   ex:"A child who receives an unwanted gift from a relative manages to smile and say 'thank you' — following the prosocial display rule of concealing disappointment to protect the giver's feelings.",
+   examQ:"What are emotional display rules and how do they develop?",
+   model:"Emotional display rules are cultural/social norms that dictate what emotions to show, when, and to which audiences. They require separating visible emotional expression from inner experience. Children as young as 2 may show rudimentary understanding (Lewis & Michaelson, 1985), but reliable implementation develops across middle childhood. Children 8–10 years old learn to smile when unhappy or feign distress not felt (Garner & Power, 1996). Knowledge of display rules precedes ability to consistently implement them (Saarni, 1999), and greater competence is linked to better peer relationships (Parke et al., 2005)."},
+
+  {id:25,branch:4,title:"Prosocial vs Self-Presentational Display Rules (Banerjee & Yuill, 1999)",
+   def:"Prosocial display rules involve concealing feelings to protect another person's feelings and require only understanding that one's expression affects others' emotions. Self-presentational display rules involve managing expression to control how others evaluate oneself and require understanding second-order mental representations.",
+   exp:"Banerjee & Yuill (1999) found that understanding self-presentational display rules requires developing second-order mental representations (understanding that others form beliefs about you) — which emerge around age 5.",
+   ex:"Prosocial: smiling at an unwanted gift so the giver is not hurt. Self-presentational: looking brave after being hurt at a play game, so others don't think you are weak.",
+   examQ:"How do prosocial and self-presentational display rules differ in their cognitive demands?",
+   model:"Prosocial display rules require only first-order understanding: knowing that one's expressive behaviour affects another person's emotional state. Self-presentational display rules require second-order mental representations — understanding that others form beliefs about the person based on their expression. Banerjee & Yuill (1999) confirmed that children who passed a second-order false-belief task were better at understanding self-presentational motivations. Children better understood negatively phrased motivations ('avoid looking stupid') than positive ones ('look clever')."},
+
+  {id:26,branch:4,title:"Emotional Scripts",
+   def:"Complex cognitive schemes that link particular types of events with the emotional reactions that typically accompany them, enabling children to predict and interpret emotional reactions.",
+   exp:"Emotional scripts develop progressively: 3–4 year olds can identify emotions linked to happy/sad/anger-evoking situations (Borke, 1971). By 5, children understand situations producing emotions with facial expression cues. By 7, they include more complex emotions (pride, jealousy). By 10–14, they can describe relief, disappointment.",
+   ex:"A 4-year-old knows 'getting lost in the woods' leads to fear. A 7-year-old knows 'secretly taking something' leads to guilt. A 12-year-old knows 'almost winning' leads to disappointment.",
+   examQ:"What are emotional scripts and how do they develop across childhood?",
+   model:"Emotional scripts (Saarni et al., 2006) are complex schemes that enable children to predict which emotional reaction accompanies a given situational event. Development proceeds in stages: 3–4 year olds identify emotions in simple happiness/sadness/anger situations (Borke, 1971; Levine, 1995). By 5, limited to emotions with recognizable facial expressions. By 7, include complex emotions like pride and jealousy. By 10–14 years, understand subtle emotions like relief and disappointment (Harris et al., 1987). These developments occur across cultures including UK, USA, Netherlands, and Nepal."},
+
+  {id:27,branch:4,title:"Harter & Buddin's 5 Stages: Conflicting Emotions",
+   def:"Five developmental stages in children's ability to understand that multiple, and even opposing, emotions can be experienced simultaneously, derived from interviews with 4–12 year olds.",
+   exp:"Understanding emotional ambivalence is cognitively demanding and lags behind the capacity to experience mixed feelings. The ability to hold two opposing feelings simultaneously does not emerge until around age 10.",
+   ex:"A 5-year-old says 'you can't be happy AND scared at the same time.' A 10-year-old says 'I was worried about the test but also excited about the prize — at the same time.'",
+   examQ:"Outline Harter & Buddin's (1987) developmental stages in understanding multiple emotions.",
+   model:"Harter & Buddin (1987) identified five stages: (1) Ages 4–6: Can conceive of only one emotion at a time; (2) Ages 6–8: Begin to conceive of two same-valence emotions simultaneously ('happy and proud'); (3) Ages 8–9: Describe two distinct emotions in response to different aspects of the same situation; (4) Age 10: Describe two opposing emotions in response to different aspects of the same situation; (5) Ages 11–12: Understand that one event can cause opposing feelings simultaneously ('I was happy I got a present but disappointed it wasn't what I wanted')."},
+
+  {id:28,branch:4,title:"Recognizing Emotions in Others",
+   def:"The ability to recognize others' emotional expressions develops across infancy and childhood, influenced by experience (especially quality and quantity of parental interaction), culture, and abuse history.",
+   exp:"Between 3–6 months, babies are exposed to others' facial expressions ~32,000 times. 3.5-month-olds recognize mothers' expressions before those of fathers or strangers (Montague & Walker-Andrews, 2002). Abused children are hypersensitive to anger but less able to detect sadness (Pollak & Sinha, 2002).",
+   ex:"Children from emotionally expressive families are better at reading subtle cues in others' faces. Mexican and Chinese children outperform Euro-American peers at reading vocal and facial emotional expressions — reflecting cultural emphasis on group harmony.",
+   examQ:"What factors influence children's ability to recognize emotions in others?",
+   model:"Several factors shape emotion recognition ability. (1) Experience: infants recognize their mother's expressions earliest (Montague & Walker-Andrews, 2002); children whose parents talk more about feelings become better at emotion recognition (Dunn et al., 1995). (2) Abuse history: abused children excel at recognizing anger (hypervigilance) but have reduced ability to detect sadness (Pollak & Sinha, 2002). (3) Culture: Mexican and Chinese children — from cultures emphasizing group harmony — are better at reading expressions than Euro-American or Australian peers (Cole & Tan, 2007). (4) Age: the ability to discriminate Duchenne from non-Duchenne smiles improves from middle childhood."},
+
+  {id:29,branch:4,title:"Cognition and Emotion: Relinking Understanding to Behaviour",
+   def:"As children develop more sophisticated emotional understanding, they increasingly integrate information about others' intentions, desires, and contexts when making emotional attributions and deciding how to respond.",
+   exp:"Young children (5-year-olds) react angrily when thwarted, regardless of whether the thwarting was intentional. Children 7 years and older reserve anger for situations where the other person intended to upset them (Levine, 1995).",
+   ex:"A 5-year-old gets angry when accidentally bumped by another child in line. A 9-year-old recognizes the bump was accidental and does not feel angry — showing cognitive mediation of emotional response.",
+   examQ:"How does cognitive development change the way children experience and express anger?",
+   model:"Young children (5 and under) often get angry when they are thwarted or wronged, regardless of whether the other person intended to harm them. By age 7 and older, children — like adults — tend to reserve anger for situations in which they believe the other person acted intentionally (Levine, 1995). This shift reflects increasing integration of theory of mind (understanding others' intentions and mental states) with emotional processing, and is a key marker of social-emotional development."},
+
+  {id:30,branch:5,title:"Temperament: Definition",
+   def:"A set of biologically-based personality characteristics visible across groups of infants and children, including activity level, attachment to others, mood, responsiveness, and attention span; appears relatively stable across infancy and early childhood.",
+   exp:"Temperament reflects individual differences in emotional reactivity and self-regulation that have a genetic basis. It is relatively stable across infancy and early childhood, though it is not immutable — parenting can moderate temperamental expressions.",
+   ex:"Two infants in the same family differ: one settles quickly after crying, sleeps on schedule, and smiles readily (easy temperament); the other cries frequently, is hard to soothe, and shows irregular sleep/feeding patterns (difficult temperament).",
+   examQ:"What is temperament and what role does it play in emotional development?",
+   model:"Temperament refers to biologically-based individual differences in personality characteristics including activity level, mood, responsiveness, and attention span. It has a genetic basis (twin studies and Avon Longitudinal Study; Bornstein et al., 2018) and is relatively stable across infancy and early childhood. Temperament shapes emotional development by influencing how intensely children react to emotionally arousing situations and how well they regulate those reactions. It also affects the development of attachment relationships and the quality of parent-child interaction."},
+
+  {id:31,branch:5,title:"Chess & Thomas (1987): 3 Temperament Types",
+   def:"Chess and Thomas identified three clusters of temperament: (1) Easy: regular, adaptable, positive mood; (2) Difficult: irregular, slow to adapt, negative mood, tantrums; (3) Slow-to-warm-up: initial negative response to novelty, but gradually adapts.",
+   exp:"These types are associated with different developmental outcomes. Easy children have fewer behavioural/social problems. Difficult children are at higher risk for social and behavioural difficulties. Slow-to-warm-up outcomes depend on many situational factors. A key concept is 'goodness of fit' between the child's temperament and parenting approach.",
+   ex:"An easy infant (consistent sleep schedule, positive mood) allows parents predictable routines. A difficult infant (irregular schedule, frequent tantrums) disrupts parental sleep and may strain parent-child interaction quality.",
+   examQ:"Describe Chess and Thomas's three temperament types and their associated outcomes.",
+   model:"Chess and Thomas (1987) identified three temperament clusters: (1) Easy children: eat and sleep regularly, adapt well to change, show positive mood — associated with fewer behavioural and social problems. (2) Difficult children: eat and sleep irregularly, react negatively to new situations, frequent tantrums — at higher risk for social and behavioural difficulties. (3) Slow-to-warm-up children: respond negatively to novelty initially but gradually accept it — outcomes are more varied and depend on situational factors and parental sensitivity. Key concept: 'goodness of fit' between temperament and parenting."},
+
+  {id:32,branch:5,title:"Behaviourally Inhibited Children (Kagan, 1998)",
+   def:"A subset of children, identified by Kagan, who are shy, fearful, and introverted from an early age; show atypical physiological reactions (e.g., rapid heart rates) in stressful situations; tendency to remain inhibited from toddlerhood through early school years.",
+   exp:"Behaviourally inhibited children tend to avoid peers and are more anxious and upset by mildly stressful situations than other children. However, this trajectory is not inevitable: warm, supportive parenting can reduce fearfulness and decrease the likelihood of abnormal shyness persisting (Gunnar, 1998; Kagan, 1998).",
+   ex:"A 2-year-old who consistently hides behind the mother at a playgroup, avoids peer interactions, and shows elevated heart rate when approached by unfamiliar children.",
+   examQ:"What characterizes behaviourally inhibited children and what role does parenting play?",
+   model:"Behaviourally inhibited children (Kagan, 1998) are characterized by shyness, fearfulness, introversion, and atypical physiological reactions (e.g., rapid heart rates) in stressful or novel situations. Their fearful, avoidant patterns tend to persist from toddlerhood into the early school years. However, the expression of behavioural inhibition is not deterministic: warm, sensitive, and supportive parenting can reduce fearfulness and decrease the likelihood of abnormal shyness persisting, underscoring the interaction between genetic predisposition and environmental influence."},
+
+  {id:33,branch:5,title:"RITQ: Rhythmicity & Persistence in Temperament",
+   def:"Analysis of the Revised Infant Temperament Questionnaire (RITQ) with Australian babies identified rhythmicity and persistence as core factors distinguishing temperament based on parental reports.",
+   exp:"Rhythmicity describes the regularity or patterning of infants' behaviours (e.g., consistent sleep/wake times). Persistence refers to how strong-willed the baby is or how long they continue a task. Poor sleep rhythmicity in infancy disrupts parental sleep and can negatively impact parenting quality.",
+   ex:"A highly rhythmic baby reliably falls asleep at 7pm each night. A persistent baby continues trying to grasp an object long after other babies have given up.",
+   examQ:"What are rhythmicity and persistence in the context of infant temperament?",
+   model:"Based on analysis of the RITQ with a large sample of Australian babies, rhythmicity and persistence emerged as core distinguishing factors. Rhythmicity describes the regularity/patterning of infants' behaviours (e.g., regular sleep/feeding times), while persistence describes the degree to which a baby is strong-willed or continues a task. Both have practical implications: poor sleep rhythmicity in infancy disrupts parental sleep and can negatively impact parenting quality, creating a transactional cycle between child temperament and parenting behaviour."},
+
+  {id:34,branch:5,title:"Denham's 3 Ways Families Influence Emotional Development",
+   def:"Denham (1998) identified three mechanisms through which families shape children's emotional development: (1) family members serve as models for emotional expressiveness; (2) parents' and siblings' specific reactions encourage or discourage emotional patterns; (3) parents act as 'emotional coaches' through discussion of emotions.",
+   exp:"These three pathways operate simultaneously. Families high in positive emotional expressiveness produce children more likely to exhibit positive emotions (Halberstadt et al., 2001). Punitive or dismissive parents hamper children's emotion regulation (McDowell & Parke, 2000).",
+   ex:"A family that openly discusses feelings and validates emotions (emotional coaching) raises a child who is better at understanding others' perspectives and maintaining friendships.",
+   examQ:"Outline Denham's (1998) three mechanisms through which families influence children's emotional development.",
+   model:"Denham (1998) identified three family mechanisms: (1) Modelling: parents' and siblings' own emotional expressiveness serves as a model — children in emotionally expressive homes show similar emotional patterns. (2) Contingent responding: specific parental reactions (encouragement or dismissal) shape the child's emotional repertoire — punitive or dismissive reactions hamper regulation. (3) Emotional coaching: parents actively discuss emotions, explain emotional events, and explore emotional responses — children from high-discussion families are better at recognizing others' emotions and maintaining friendships (Dunn et al., 1995; Parke & O'Neil, 2000)."},
+
+  {id:35,branch:5,title:"Emotional Coaching vs Dismissing/Punitive Parenting (Gottman et al., 1996)",
+   def:"Emotional coaches are parents who value emotional expression, are aware of their own emotions, and actively help children manage theirs. Dismissive parents belittle the child's emotions; punitive parents scold or punish emotional expression.",
+   exp:"Children whose parents are good emotional coaches are better at managing distress on their own and are more accepted by peers (Gottman et al., 1996). Dismissive or punitive parents produce children hampered in self-regulation.",
+   ex:"A child frightened of a thunderstorm: an emotional coach parent validates the fear ('I understand you're scared'), helps the child name it, and explores coping strategies. A punitive parent says 'stop being a baby.'",
+   examQ:"What is emotional coaching and how does it differ from dismissive or punitive parenting styles?",
+   model:"Emotional coaching (Gottman et al., 1996) refers to parenting that values emotional expression, is aware of the parent's own feelings, and actively helps children understand and manage their emotions. Dismissive parents show little interest in the child's emotional state, while punitive parents scold or punish emotional expression — particularly negative emotions like anger and sadness. Research shows that children of emotional coaches are better able to manage upset on their own and are more accepted by peers. Dismissive or punitive parenting is associated with hampered emotion regulation development."},
+
+  {id:36,branch:5,title:"Gender Differences in Emotional Expression",
+   def:"Girls generally smile more than boys from the neonatal period onwards, and teenage girls smile more than teenage boys; parents elicit and expect more emotional expression from girls; both genetic and social factors are implicated.",
+   exp:"Girls' higher rate of smiling across cultures has led some to suggest a genetic predisposition for greater social orientation. However, cultural and social forces also play a role — parents generally elicit and expect more emotions from girls.",
+   ex:"A newborn girl shows more spontaneous smiles than a newborn boy. By adolescence, teenage girls' much higher smile rate compared to teenage boys reflects both biology and socialization into gender-typical emotional expression norms.",
+   examQ:"What evidence is there for gender differences in emotional expression, and how can they be explained?",
+   model:"Gender differences in smiling are observed from the neonatal period: girls smile more spontaneously than boys even as newborns (Korner, 1974), and teenage girls smile considerably more than teenage boys (LaFrance, Hecht & Levy Paluck, 2003). Some researchers attribute this to genetic preparedness for social interaction. However, parents generally elicit and expect more emotional expression from daughters than sons. Cultural comparisons show smaller gender differences among UK children and North American adults (LaFrance et al., 2003), indicating that socialization shapes the expression of any biological predisposition."},
+
+  {id:37,branch:5,title:"Cultural Differences in Emotional Display",
+   def:"Cultural and religious customs shape the types of emotions children express in response to emotionally arousing situations — including whether they express shame, anger, or neither in response to social provocations.",
+   exp:"Cole, Bruschi & Tamang (2002) studied Brahman, Tamang, and American children. Tamang children (Buddhist; value interpersonal harmony) used shame most. Brahman children (value self-control) showed neither anger nor shame. American children were most likely to endorse displaying anger.",
+   ex:"A Tamang Buddhist child spills someone's drink and feels/shows shame (consistent with cultural harmony values). An American child in the same situation is more likely to feel and express anger.",
+   examQ:"How does culture influence children's emotional expression, using Cole et al.'s (2002) research as an example?",
+   model:"Cole, Bruschi & Tamang (2002) compared how children from three cultural groups responded to difficult emotional situations: Tamang children (Buddhist, rural Nepal) most often endorsed shame; Brahman children (emphasize self-control) showed neither anger nor shame; American children most often endorsed displaying anger. This cross-cultural variation illustrates that the emotions children express are shaped not only by the eliciting situation but by deeply embedded cultural values — demonstrating that culture is a powerful, non-peripheral determinant of emotional development."},
+
+  {id:38,branch:5,title:"Negative & Positive Emotionality and Adjustment",
+   def:"Individual differences in the tendency to experience positive vs negative emotions are related to children's social and behavioural adjustment: high negative emotionality (fearfulness, irritability) is linked to adjustment difficulties; high positive emotionality is linked to self-esteem and social competence.",
+   exp:"Lengua (2002) found that 10-year-olds with high negative emotionality were more likely to be depressed and have conduct problems. Children rated as emotionally positive (high smiling and laughing) had higher self-esteem and social competence.",
+   ex:"A 10-year-old who is frequently fearful and irritable is more likely to be depressed and have conduct problems. A habitually cheerful, smiling 10-year-old shows better social functioning and peer acceptance.",
+   examQ:"How are individual differences in positive and negative emotionality related to children's adjustment?",
+   model:"Research by Lengua (2002) shows that 10-year-olds with high negative emotionality (fearfulness and irritability) were more likely to be depressed and have conduct problems. In contrast, children judged as emotionally positive (high smiling and laughing) had high self-esteem and social competence. These findings highlight how temperamental emotionality has downstream consequences for mental health and social development, and suggest that promoting positive emotional experience in early childhood may have protective effects."},
+
+  {id:39,branch:5,title:"Peers & Siblings as Emotional Socializers",
+   def:"Beyond parents, peers and siblings actively shape children's emotional development through contingent responding to emotional displays and through pretend play that involves intense emotional exchanges.",
+   exp:"Siblings shape emotional reactions through positive or negative responses to their siblings' anger or distress (Dunn, 1988, 2004; Denham et al., 2007). Peers often respond to a child's anger with anger or rejection. Pretend play with siblings or friends, characterized by conflict and intense emotions, is associated with increased understanding of others' feelings and beliefs.",
+   ex:"A 5-year-old and 7-year-old sibling engage in pretend play involving emotional scenarios (one is 'the monster', one is 'scared'). This gives the younger child practice reading, producing, and understanding emotional states in a safe context.",
+   examQ:"How do peers and siblings contribute to children's emotional development?",
+   model:"Peers and siblings are important emotional socializers beyond parents. Siblings shape children's emotional reactions through positive or negative responses to their anger outbursts (Dunn, 1988). Peers often respond to a child's anger with anger or rejection (Fabes et al., 1996), teaching children about the social consequences of negative emotion expression. Pretend play — especially with siblings or friends — which often involves conflict and intense emotional exchanges, is associated with increased understanding of others' feelings and beliefs, contributing to theory of mind and emotional understanding (Dunn & Hughes, 2001)."},
+
+  {id:40,branch:5,title:"Homesickness & Coping (Thurber & Weisz, 1997)",
+   def:"Homesickness peaks in middle and later childhood when children are away from home; children cope using primary control (changing the situation), secondary control (changing oneself), and relinquished control (giving up).",
+   exp:"Thurber & Weisz (1997) studied children at summer camps. The most homesick children were most likely to relinquish control. The least homesick used combinations of primary and secondary control strategies. Girls were more likely to seek social support (primary control) than boys.",
+   ex:"A child at summer camp writes letters home every day (primary control), joins an activity she enjoyed at home (secondary control), and seeks out a camp counsellor to talk with (primary control). This multi-strategy approach makes her less homesick.",
+   examQ:"How do children cope with homesickness, and what does research by Thurber and Weisz reveal about effective coping?",
+   model:"Thurber & Weisz (1997) found three main coping approaches: (1) Primary control: trying to change the situation (e.g., running away, writing home); (2) Secondary control: changing oneself or one's behaviour to adapt (e.g., joining activities, making friends — the most commonly used); (3) Relinquishing control: giving up and withdrawing. The most homesick children were most likely to relinquish control. The least homesick used flexible combinations of primary and secondary strategies. Girls were more likely than boys to seek social support. Effective intervention involves helping children distinguish controllable from uncontrollable aspects."},
+
+  {id:41,branch:6,title:"Chronology of Emotional Development (Kopp, 1994; Sroufe, 1996)",
+   def:"A developmental timeline showing the sequential emergence of emotional expressions and capacities from early weeks through 72 months, with individual variation noted.",
+   exp:"Key milestones: early weeks (distress via crying), 2 months (social smile), 3 months (excitement, boredom), 4 months (laughter), 5 months (wariness), 7 months (fear, anger, defiance), 18 months (shame), 24 months (identifies self by gender), 30 months (shame, embarrassment), 36 months (pride, guilt), 48–60 months (display rules), 72 months (simultaneous emotions).",
+   ex:"A professor might ask students to identify what age-appropriate emotional response to expect from a 30-month-old or a 7-year-old — matching behaviours to developmental stage.",
+   examQ:"At what ages do shame/embarrassment, pride/guilt, and understanding of display rules typically emerge?",
+   model:"According to the developmental chronology (Kopp, 1994; Sroufe, 1996; Saarni et al., 2006): shame and embarrassment begin around 18–30 months; pride and guilt emerge around 36 months; understanding and use of emotional display rules emerge between 48–60 months; understanding that two or more emotions can occur simultaneously emerges around 72 months (6 years). These milestones reflect the progression from primary to secondary emotions and the growing role of self-awareness."},
+
+  {id:42,branch:6,title:"Second-Order Representations",
+   def:"The cognitive ability to represent another person's mental state (belief, intention) about a third person's mental state — required for understanding self-presentational display rules and advanced theory of mind tasks.",
+   exp:"Second-order representations develop around age 5. They are required for self-presentational display rules because to understand that someone is managing their expression to control your evaluation of them, you must represent their intention to manipulate your belief about them.",
+   ex:"Understanding that a child is pretending to be brave (self-presentational) so that YOU will THINK he is not scared requires tracking: [the child intends that I believe he is not scared]. That's a second-order representation.",
+   examQ:"What are second-order representations and why are they required for self-presentational display rules?",
+   model:"Second-order representations involve representing another person's mental state about yet another mental state — e.g., understanding that Person A has an intention about what Person B believes. They develop around age 5 and are needed to understand self-presentational display rules: to grasp that someone is managing their emotional expression to control others' evaluations of them, a child must represent that person's intention to influence the observer's belief. Prosocial display rules require only first-order understanding (expression affects others' feelings), but self-presentational rules require the more sophisticated second-order level (Banerjee & Yuill, 1999)."},
+
+  {id:43,branch:6,title:"Emotional Intelligence",
+   def:"The capacity to perceive, understand, manage, and use emotions effectively — a form of intelligence analogous to cognitive (IQ) intelligence that children develop as they acquire emotional competence.",
+   exp:"Just as children develop intellectual intelligence, they develop emotional intelligence. Being able to express and interpret emotions is critical to everyday social functioning. Success in communicating emotional states and interpreting others' emotions is linked to social success, peer acceptance, and relationship quality.",
+   ex:"A child who can recognize that a peer is unhappy about being left out of a game (despite not crying), and responds empathetically, demonstrates emotional intelligence that facilitates peer relationships.",
+   examQ:"What is emotional intelligence and why is it important for development?",
+   model:"Emotional intelligence refers to the capacity to perceive, understand, manage, and use emotions effectively. Like cognitive intelligence, emotional intelligence is a developmental achievement. Being able to express emotions clearly and interpret others' emotional states is linked to social success: children who are better at recognizing and responding appropriately to others' emotions tend to form better friendships, resolve conflicts more effectively, and have better overall adjustment (Saarni et al., 2006). Poor emotional intelligence is associated with social rejection, conduct problems, and mental health difficulties."},
+
+  {id:44,branch:6,title:"Emotion & Mental/Physical Health",
+   def:"Emotional development is linked to both mental and physical health outcomes. Emotional deprivation leads to later stress/anxiety management problems; parental hostility between parents impairs children's physical health.",
+   exp:"Children reared in emotionally and socially deprived environments develop problems managing stress and anxiety. Children exposed to parental emotional hostility (Gottman, Katz & Hooven, 1996) may suffer impaired physical health. Being depressed or despondent in childhood is associated with poor concentration, social withdrawal, impoverished relationships, and low self-worth.",
+   ex:"Children exposed to high parental conflict (emotional hostility between parents) show poorer physical health outcomes — even in 'normal' homes — demonstrating the physiological impact of emotional stress (Gottman et al., 1996).",
+   examQ:"How does emotional development relate to mental and physical health in children?",
+   model:"The quality of a child's emotional environment has significant mental and physical health implications. Children raised in emotionally and socially deprived environments develop greater difficulty managing stress and anxiety. Depression and despondency are associated with poor concentration, withdrawal from social interaction, impoverished relationships, and low self-worth. Even in apparently normal homes, children exposed to parental emotional hostility may show impaired physical health (Gottman, Katz & Hooven, 1996). These findings make emotional development a central area of concern for public health professionals."},
+
+  {id:45,branch:6,title:"Bornstein et al. (2018): Stability of Temperament",
+   def:"A large-scale study (10,000 children aged 3–6, Avon Longitudinal Study) found many stable and consistent factors in temperament including child age, term status (premature vs full-term), and maternal anxiety/depression; gender, birth order, mother's age/education had small moderating effects.",
+   exp:"This study provides strong longitudinal evidence for temperamental stability across early childhood while also identifying environmental and constitutional factors (prematurity, maternal mental health) that modulate temperamental expression.",
+   ex:"A child born prematurely to an anxious mother may show more temperamental difficulty due to both prematurity's physiological effects and maternal anxiety affecting parenting quality — illustrating the interaction of biological and environmental temperamental influences.",
+   examQ:"What did Bornstein et al. (2018) find about the stability of temperament in early childhood?",
+   model:"Bornstein et al. (2018) explored temperament in 10,000 children aged 3–6 years in the Avon Longitudinal Study. They found many stable and consistent factors in temperament including child age, term status (whether born prematurely), and mothers' anxiety and depression. While gender, birth order, mother's age, and level of education were also associated with temperament, their effects were found to be only small moderating influences — suggesting that biological constitutional factors and maternal mental health are stronger determinants of temperamental stability than demographic variables."},
+
+  {id:46,branch:6,title:"The Still-Face Paradigm",
+   def:"An experimental procedure in which a normally responsive caregiver suddenly ceases to respond to an infant's social bids — typically by adopting a neutral, unresponsive face — used to study infant emotional responses to disrupted communication.",
+   exp:"The still-face paradigm consistently shows that infants initially increase their social bids (attempting to re-engage the caregiver), then show distress and sadness when the caregiver remains unresponsive. This demonstrates that even young infants have expectations about caregiver responsiveness.",
+   ex:"A 4-month-old is interacting happily with her mother. Suddenly the mother stops responding and holds a still, neutral face. The baby first smiles more and vocalizes, then turns away and shows distress — a classic still-face response.",
+   examQ:"What is the still-face paradigm and what does it demonstrate about infant emotional development?",
+   model:"The still-face paradigm involves a caregiver suddenly adopting an unresponsive, neutral face during normal interaction. Infants typically show a two-phase response: first increasing social bids (smiling more, vocalizing) in an attempt to re-engage the caregiver; then showing distress, gaze aversion, and sadness when the caregiver remains unresponsive (Weinberg & Tronick, 1998; Tronick et al., 2005). This demonstrates that even young infants have formed expectations about caregiver responsiveness and react negatively when these expectations are violated."},
+
+  {id:47,branch:6,title:"Social & Cultural Variation in Smiling",
+   def:"The amount and type of smiling infants and children display varies by cultural context (e.g., kibbutz vs family-raised infants) and by gender; this variation points to the interplay of biological and social factors.",
+   exp:"Israeli infants raised in family environments smiled more by the second half-year than kibbutz-raised infants (Gewirtz, 1967) — likely due to lower individual social stimulation in kibbutz settings. UK and North American populations show smaller gender differences in smiling than other societies (LaFrance et al., 2003).",
+   ex:"Israeli kibbutz-raised babies (communal setting, less one-on-one attention) smile less frequently by 6 months than family-raised Israeli babies — demonstrating that social stimulation quantity modifies the rate of a biologically-grounded emotional behaviour.",
+   examQ:"What cross-cultural evidence suggests that smiling behaviour is influenced by both biology and social context?",
+   model:"Cross-cultural evidence: (1) Kibbutz vs family-reared Israeli infants — family-reared infants smiled more by the second half-year, likely due to more individual social stimulation in family settings (Gewirtz, 1967). (2) Gender differences in smiling vary across cultures — UK and North American populations show smaller gender gaps than other societies (LaFrance et al., 2003). (3) Identical twins show greater similarity in smiling timing than fraternal twins, supporting a genetic basis. Together, these findings support an interactionist view."},
+
+  {id:48,branch:6,title:"Emotional Development & Attachment: The Link",
+   def:"Infant temperament influences the quality of the attachment relationship, and attachment quality in turn shapes emotional development — creating a bidirectional, transactional relationship between emotional and attachment development.",
+   exp:"A difficult-temperament infant may be harder to soothe, straining the caregiver-infant interaction and making secure attachment more challenging. Conversely, a sensitive, responsive caregiver can modulate even a difficult infant's temperamental expression.",
+   ex:"A behaviourally inhibited, fearful infant paired with a warm, sensitive caregiver who helps the child approach novelty gradually may develop secure attachment despite the initial temperamental difficulty — illustrating a transactional model.",
+   examQ:"How are temperament and attachment related in their influence on emotional development?",
+   model:"Temperament and attachment are bidirectionally related. Infant temperament influences attachment formation: a difficult or behaviourally inhibited temperament can make secure attachment harder to achieve, as the infant's responses may be less predictable and more challenging for caregivers. However, a warm, sensitive caregiver can buffer against temperamental risk factors (Gunnar, 1998). In turn, the quality of the attachment relationship feeds back to shape the infant's emotional development — providing the safe base from which emotions are explored and regulated. This transactional model underscores that emotional development is neither purely biological nor purely environmental."},
+
+  {id:49,branch:6,title:"Contextual Determinism in Emotional Response",
+   def:"The principle that emotional responses — particularly in infancy — are not fixed reactions to stimuli but are shaped by the situational context in which they occur, consistent with the functionalist perspective.",
+   exp:"Emotional reactions depend on: who is present (caregiver vs stranger), the physical setting (home vs lab), the infant's degree of control over the situation, and the emotional signals from familiar figures (social referencing). This principle has direct practical implications for medical assessments of infant emotion.",
+   ex:"An infant shows much less fear of a stranger in their home with the caregiver present than in an unfamiliar lab setting without the caregiver — the same stimulus produces different emotional responses in different contexts.",
+   examQ:"How does the functionalist perspective explain contextual variation in infants' emotional responses?",
+   model:"The functionalist perspective (Saarni et al., 2006) predicts that emotional responses are shaped by the situational context. An infant's fear of a stranger, for example, depends on: the familiarity of the setting, proximity to the caregiver, the stranger's behaviour (active/friendly vs passive/sober), the infant's degree of control, and the caregiver's emotional reaction to the stranger (social referencing). All these contextual factors modulate the infant's emotional appraisal and response, illustrating that emotions serve adaptive, context-sensitive functions rather than being rigid biological reflexes."},
+
+  {id:50,branch:6,title:"Morris et al. (2017): Parenting & Neural Circuitry",
+   def:"Morris et al. (2017) argue that parenting influences children's emotion regulation skills through three pathways: modelling, emotion-related parenting practices (discussing feelings, resolving conflicts), and the broader emotional climate — and may even influence the neural circuitry of the developing brain into adolescence.",
+   exp:"This research extends Denham's model to the neurobiological level: parenting shapes neural circuits for emotional regulation in the developing brain. In adolescence, heightened sensitivity to social/emotional information increases vulnerability — parenting quality can act as either a protective force or a source of vulnerability.",
+   ex:"Adolescents raised in families with strong emotion regulation modelling and coaching show greater prefrontal regulatory capacity over limbic emotional reactivity — biologically instantiating the effects of emotional coaching on self-regulation.",
+   examQ:"How does Morris et al. (2017) extend the understanding of parenting's influence on emotion regulation?",
+   model:"Morris et al. (2017) argue that parenting influences emotion regulation through three routes: (1) observation of parents' own emotion regulation; (2) specific emotion-related parenting practices (discussing feelings, resolving conflicts); (3) the broader emotional climate of the family. Critically, they propose that parenting may influence the neural circuitry of the developing brain — including into adolescence — acting as either a protective force or a vulnerability factor. In adolescence, heightened sensitivity to social and emotional information makes parenting quality especially consequential for emotional outcomes and potential psychopathology (Rosen et al., 2018)."}
+];
+
+const BRANCH_NAMES = {1:"Theoretical Perspectives",2:"Primary Emotions",3:"Secondary Emotions",4:"Emotional Understanding & Regulation",5:"Individual & Social Influences",6:"Additional Concepts"};
+const BRANCH_TAG_CLASS = {1:"tag-b1",2:"tag-b2",3:"tag-b3",4:"tag-b4",5:"tag-b5",6:"tag-extra"};
+
+const MISTAKES = [
+  {num:1,title:"Confusing Primary and Secondary Emotions",
+   why:"Students often classify emotions based on whether they are 'positive' or 'negative' rather than whether they require self-awareness. This leads to categorizing pride as primary (positive) and fear as secondary (negative) — both wrong.",
+   correction:"The primary/secondary distinction is NOT about <strong>valence (positive/negative)</strong> but about <strong>developmental timing and cognitive requirements</strong>. Primary emotions (fear, joy, anger, sadness, disgust, surprise, interest) emerge early without self-reflection. Secondary emotions (pride, shame, guilt, jealousy) emerge later and require self-awareness and awareness of others' reactions."},
+  {num:2,title:"Assuming Stranger Fear is Universal and Inevitable",
+   why:"Many students learn 'stranger fear at 7–9 months' as a universal fact and assume all infants show this, regardless of context or culture.",
+   correction:"Stranger fear is NOT inevitable or universal. Its expression depends on <strong>contextual factors</strong> (setting, caregiver presence, stranger characteristics) — as shown in Table 7-1. Some cultures (e.g., the Efe of Africa, where communal caregiving is the norm) show little stranger fear. Within Western cultures, individual differences in fear reactions are large."},
+  {num:3,title:"Conflating the Three Theoretical Perspectives",
+   why:"Students often think of these as competing, mutually exclusive theories and try to pick one as 'correct', missing that they are complementary and each useful for explaining different aspects.",
+   correction:"The three perspectives are <strong>OVERLAPPING and complementary</strong>. The genetic-maturational view explains universal timelines and biological bases. The learning view explains individual differences in expression frequency and intensity. The functionalist view explains how social context regulates emotional expression. Most examiners expect you to <strong>integrate</strong> these rather than pit them against each other."},
+  {num:4,title:"Thinking Duchenne Smiles = Fake Smiles (or vice versa)",
+   why:"The terminology is counterintuitive: students sometimes think 'Duchenne' sounds like 'duchesse' (fancy/artificial) and confuse it with a performed smile.",
+   correction:"A <strong>Duchenne smile is GENUINE</strong>: it involves both an upturned mouth AND eye wrinkles ('smizing'). A non-Duchenne smile involves only the mouth and is the 'social performance' or 'polite' smile. Named after Guillaume Duchenne, the French physician. Babies display more Duchenne smiles with caregivers than alone."},
+  {num:5,title:"Misapplying Harter's Stages of Conflicting Emotions",
+   why:"Students often confuse the order of Harter's stages, particularly stages 3 and 4, which involve simultaneous emotions toward different versus the same aspects of a situation.",
+   correction:"<strong>Stage 3 (ages 8–9):</strong> Two emotions in response to DIFFERENT SITUATIONS at the same time ('I was bored AND mad because mom punished me' — two separate triggers). <strong>Stage 4 (age 10):</strong> Two OPPOSING emotions in response to DIFFERENT ASPECTS of the SAME SITUATION. <strong>Stage 5 (11–12):</strong> Two opposing feelings from the SAME EVENT. It's the relationship between emotions and their situational triggers that differs across stages."},
+  {num:6,title:"Confusing Separation Protest and Stranger Distress",
+   why:"Both involve infant fear/distress but students often merge them as if they refer to the same phenomenon.",
+   correction:"<strong>Stranger distress (7–9 months)</strong> is a negative reaction to unfamiliar people. <strong>Separation protest (peaks ~15 months)</strong> is distress specifically upon being separated from familiar caregivers — it does NOT require a stranger to be present. Separation protest can occur even when only familiar people are present (e.g., when a parent leaves the room) and <strong>peaks later</strong> in development than stranger distress."},
+  {num:7,title:"Treating Temperament as Destiny",
+   why:"Students often conclude from the genetic-maturational evidence that temperament is fixed and parenting cannot change it — misreading the bidirectional transactional nature of development.",
+   correction:"Temperament has a genetic basis and shows relative stability, but it is <strong>NOT destiny</strong>. Warm, supportive parenting can reduce fearfulness and decrease the likelihood that behavioural inhibition persists (Gunnar, 1998; Kagan, 1998). The chapter emphasises the <strong>interplay of individual temperament AND environmental (parenting) factors</strong>."},
+  {num:8,title:"Confusing Prosocial and Self-Presentational Display Rules",
+   why:"Students often think all display rules serve the same function — protecting others' feelings — missing the distinct cognitive demands and motivational differences.",
+   correction:"<strong>Prosocial display rules:</strong> conceal feelings to PROTECT ANOTHER PERSON (e.g., smile at an unwanted gift). Requires only first-order understanding. <strong>Self-presentational display rules:</strong> manage expression to CONTROL HOW OTHERS EVALUATE YOU (e.g., look brave after being hurt). Requires <strong>second-order representations</strong> — understanding that others form beliefs about you based on your expression. This is why second-order false-belief task performance predicts understanding of self-presentational but NOT prosocial display rules (Banerjee & Yuill, 1999)."},
+  {num:9,title:"Assuming Children Understand Multiple Emotions Early",
+   why:"Because toddlers can experience conflicting emotions (excitement and nervousness), students assume they understand this conceptually — confusing experience with understanding.",
+   correction:"There is a significant lag between the <strong>CAPACITY TO EXPERIENCE</strong> conflicting emotions and the <strong>ABILITY TO UNDERSTAND AND ARTICULATE</strong> this (Arsenio & Kramer, 1992; Wintre & Vallance, 1994). Toddlers may experience ambivalent feelings but CANNOT conceptually understand or express this until middle childhood. According to Harter & Buddin, it is not until <strong>age 10</strong> that children can conceive of two OPPOSING feelings existing simultaneously toward the SAME SITUATION."},
+  {num:10,title:"Over-relying on Age Norms Without Context",
+   why:"Students cite age-specific milestones as universal and fixed ('fear of strangers = 7–9 months') without considering the wide individual variation and contextual factors that moderate these milestones.",
+   correction:"The developmental chronology explicitly notes that milestones 'represent overall trends' and that 'individual children vary greatly in the ages at which they achieve these developmental changes' (Kopp, 1994; Sroufe, 1996). <strong>Contextual factors (culture, parenting, temperament, setting)</strong> can accelerate or delay emotional milestones. Examiners expect contextual and individual difference thinking rather than rigid application of age cutoffs."}
+];
+
+const TIMELINE_DATA = [
+  ["Age","Key Emotional Milestones","Significance"],
+  ["Early weeks","Shows distress by crying; basic startle and disgust present","Primary only; reactive"],
+  ["1–2 months","Generalized distress; social smile begins; mildly aroused by visual stimuli","Reflex → Social smile"],
+  ["3–4 months","Excitement, boredom appear; broad smiling; early wariness; laughter onset (tactile)","Joy, Interest begin"],
+  ["5–6 months","Wariness of strangers starts; fear/anger may appear; matches emotions to others","Early social referencing"],
+  ["7–9 months","True stranger distress; fear; anger; defiance; separation protest builds","Stranger fear peak"],
+  ["10–12 months","Intense positive/negative emotions; uses mirror reflection; jealousy signs; real stranger fear","Attachment intensifies"],
+  ["15 months","Separation protest peaks; mood swings; caring for age-mates","Attachment milestone"],
+  ["18 months","Shame appears; uses objects to soothe self; uses adjectives for self","Secondary emotions begin"],
+  ["21–24 months","Contrite behaviour; understands parents' values; identifies self by gender; display rules begin","Self-awareness consolidates"],
+  ["30 months","Shame, embarrassment explicit","Secondary emotions clearer"],
+  ["36 months","Pride, guilt emerge","Full secondary emotion set"],
+  ["48–60 months","Display rules understood and increasingly applied; Harter Stage 1–2","Emotional sophistication"],
+  ["72 months+","Understands simultaneous emotions; Harter Stage 3–5 develops through age 12","Complex emotion understanding"]
+];
+
+const COMPARE_DATA = [
+  {pair:"Primary vs Secondary Emotions",a:"No self-awareness needed; universal; emerge in infancy (fear, joy, disgust, surprise, sadness, interest)",b:"Require self-awareness; emerge ~18 months+; shame, pride, guilt, jealousy",disc:"Valence ≠ primary/secondary; fear is primary, pride is secondary regardless of pos/neg"},
+  {pair:"Reflex Smile vs Social Smile",a:"Internal state-dependent; present in newborns; spontaneous",b:"External social stimulus (face, voice); emerges 3–8 weeks; becomes selective by 3 months",disc:"Reflex smiles serve adaptive caregiving function; social smiles initiate genuine social communication"},
+  {pair:"Stranger Wariness vs Stranger Distress",a:"~3 months; general unease at both familiar+unfamiliar aspects; assimilation failure",b:"~7–9 months; specific, immediate negative reaction to event with clear negative meaning",disc:"Two-phase model (Sroufe, 1996); distress is more cognitively advanced than wariness"},
+  {pair:"Separation Protest vs Stranger Distress",a:"Distress at SEPARATION from caregiver; peaks ~15 months; no stranger required",b:"Distress at UNFAMILIAR PERSON; peaks 7–9 months; no separation required",disc:"Different triggers, different developmental timing; both are attachment-related fear responses"},
+  {pair:"Prosocial vs Self-Presentational Display Rules",a:"Protect another person's feelings; first-order mental state understanding sufficient",b:"Control others' evaluation of oneself; requires second-order mental state understanding (~5 yrs)",disc:"Banerjee & Yuill (1999): second-order false-belief performance predicts ONLY self-presentational understanding"},
+  {pair:"Shame vs Guilt",a:"Global negative self-evaluation ('I am bad'); desire to hide; emerges ~18–30 months",b:"Specific negative evaluation of ONE'S BEHAVIOUR ('I did something bad'); reparative motivation; emerges ~36 months",disc:"Shame attacks the self; guilt attacks the behaviour. Guilt requires understanding of personal intentional responsibility (Graham et al., 1984)"},
+  {pair:"Primary vs Secondary Control (Thurber & Weisz, 1997)",a:"Change the SITUATION to reduce distress (e.g., run home, seek support)",b:"Change ONESELF or one's behaviour to adapt to the situation (e.g., distraction, reframing)",disc:"Most homesick children relinquish control; least homesick use flexible combinations of both strategies"},
+  {pair:"Emotional Coaching vs Dismissive/Punitive Parenting",a:"Values emotion, validates child's feelings, helps explore and regulate; linked to peer acceptance",b:"Dismissive: belittles/ignores; Punitive: scolds/punishes emotion — both hamper regulation development",disc:"Gottman et al. (1996): coached children better self-regulate and are more peer-accepted"}
+];
+
+// ════════════════════════════════════════
+//  TAB NAVIGATION
+// ════════════════════════════════════════
+function showTab(id) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('panel-' + id).classList.add('active');
+  event.target.classList.add('active');
+}
+
+// ════════════════════════════════════════
+//  FLASHCARDS
+// ════════════════════════════════════════
+function getBranchForCard(card) {
+  if (card.branch <= 5) return card.branch;
+  return 6;
+}
+
+function renderCards(cards) {
+  const container = document.getElementById('cards-container');
+  document.getElementById('card-counter').textContent = cards.length + ' card' + (cards.length !== 1 ? 's' : '');
+  if (cards.length === 0) {
+    container.innerHTML = '<div class="empty-state">No cards match your search.</div>';
+    return;
+  }
+  container.innerHTML = cards.map(card => {
+    const br = getBranchForCard(card);
+    const tagCls = BRANCH_TAG_CLASS[br] || 'tag-b1';
+    return `
+    <div class="flashcard" id="card-${card.id}" data-branch="${br}">
+      <div class="card-header" onclick="toggleCard(${card.id})">
+        <div class="card-num">${String(card.id).padStart(2,'0')}</div>
+        <div>
+          <div class="card-title">${card.title}</div>
+          <span class="branch-tag pill ${tagCls}">${BRANCH_NAMES[br]}</span>
+        </div>
+        <button class="collapse-btn" style="margin-left:auto" onclick="event.stopPropagation();toggleCard(${card.id})">▾</button>
+      </div>
+      <div class="card-body">
+        <div class="card-section">
+          <div class="section-label" style="color:var(--rust)">Definition</div>
+          <p>${card.def}</p>
+        </div>
+        <div class="card-section">
+          <div class="section-label" style="color:var(--teal)">Explanation</div>
+          <p>${card.exp}</p>
+        </div>
+        <div class="card-section">
+          <div class="section-label" style="color:var(--sage)">Example</div>
+          <p>${card.ex}</p>
+        </div>
+        <div class="card-section">
+          <div class="section-label" style="color:var(--gold)">Exam Question</div>
+          <div class="exam-q">${card.examQ}</div>
+          <button class="reveal-btn" onclick="toggleAnswer(${card.id},this)">Show Model Answer</button>
+          <div class="model-answer" id="answer-${card.id}">${card.model}</div>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function toggleCard(id) {
+  const card = document.getElementById('card-' + id);
+  card.classList.toggle('card-collapsed');
+}
+
+function toggleAnswer(id, btn) {
+  const ans = document.getElementById('answer-' + id);
+  if (ans.style.display === 'block') {
+    ans.style.display = 'none';
+    btn.textContent = 'Show Model Answer';
+  } else {
+    ans.style.display = 'block';
+    btn.textContent = 'Hide Answer';
+  }
+}
+
+function revealAll() {
+  document.querySelectorAll('.model-answer').forEach(a => a.style.display = 'block');
+  document.querySelectorAll('.reveal-btn').forEach(b => b.textContent = 'Hide Answer');
+}
+
+function hideAll() {
+  document.querySelectorAll('.model-answer').forEach(a => a.style.display = 'none');
+  document.querySelectorAll('.reveal-btn').forEach(b => b.textContent = 'Show Model Answer');
+}
+
+function filterCards() {
+  const val = document.getElementById('branch-filter').value;
+  const search = document.getElementById('search-input').value.toLowerCase();
+  const filtered = CARDS.filter(c => {
+    const br = getBranchForCard(c);
+    const brMatch = val === '0' || String(br) === val;
+    const searchMatch = !search || (c.title+c.def+c.exp+c.ex+c.examQ+c.model).toLowerCase().includes(search);
+    return brMatch && searchMatch;
+  });
+  renderCards(filtered);
+}
+
+function searchCards() {
+  filterCards();
+}
+
+function filterBranch(branchNum) {
+  showTab('flashcards');
+  document.querySelector('.tab-btn:nth-child(2)').classList.add('active');
+  document.querySelector('.tab-btn:nth-child(1)').classList.remove('active');
+  const select = document.getElementById('branch-filter');
+  select.value = String(branchNum);
+  filterCards();
+}
+
+// ════════════════════════════════════════
+//  QUIZ
+// ════════════════════════════════════════
+let quizCards = [];
+let quizIdx = 0;
+let quizScore = 0;
+let quizTotal = 0;
+let selectedBranch = 0;
+
+document.querySelectorAll('.quiz-option').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.quiz-option').forEach(b => b.classList.remove('selected'));
+    btn.classList.add('selected');
+    selectedBranch = parseInt(btn.dataset.branch);
+  });
+});
+
+function shuffle(arr) {
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
+function startQuiz() {
+  let pool = CARDS;
+  if (selectedBranch !== 0) pool = CARDS.filter(c => c.branch === selectedBranch || (selectedBranch === 6 && c.branch === 6));
+  quizCards = shuffle([...pool]);
+  quizIdx = 0; quizScore = 0; quizTotal = quizCards.length;
+  document.getElementById('quiz-setup').style.display = 'none';
+  document.getElementById('quiz-active').style.display = 'block';
+  document.getElementById('q-score').style.display = 'none';
+  showQuestion();
+}
+
+function showQuestion() {
+  if (quizIdx >= quizCards.length) { endQuiz(); return; }
+  const c = quizCards[quizIdx];
+  const br = getBranchForCard(c);
+  const pct = (quizIdx / quizTotal * 100) + '%';
+  document.getElementById('q-bar').style.width = pct;
+  document.getElementById('q-num').textContent = `Question ${quizIdx + 1} of ${quizTotal}`;
+  document.getElementById('q-score-live').textContent = `Score: ${quizScore}/${quizIdx}`;
+  const tagEl = document.getElementById('q-branch-tag');
+  tagEl.textContent = BRANCH_NAMES[br];
+  tagEl.className = 'q-branch-tag pill ' + (BRANCH_TAG_CLASS[br] || 'tag-b1');
+  document.getElementById('q-question').textContent = c.examQ;
+  document.getElementById('q-hint').style.display = 'none';
+  document.getElementById('q-hint').textContent = 'Hint: ' + c.def;
+  document.getElementById('q-answer').style.display = 'none';
+  document.getElementById('q-answer').textContent = c.model;
+
+  const actions = document.getElementById('q-actions');
+  actions.innerHTML = `
+    <button class="q-btn" onclick="showHint()">💡 Hint</button>
+    <button class="q-btn primary" onclick="showAnswer()">Reveal Answer</button>
+  `;
+}
+
+function showHint() {
+  document.getElementById('q-hint').style.display = 'block';
+}
+
+function showAnswer() {
+  document.getElementById('q-answer').style.display = 'block';
+  const actions = document.getElementById('q-actions');
+  actions.innerHTML = `
+    <button class="q-btn correct" onclick="markCorrect()">✓ Got it right</button>
+    <button class="q-btn wrong" onclick="markWrong()">✗ Missed it</button>
+  `;
+}
+
+function markCorrect() { quizScore++; quizIdx++; showQuestion(); }
+function markWrong() { quizIdx++; showQuestion(); }
+
+function endQuiz() {
+  document.getElementById('quiz-active').style.display = 'none';
+  const scoreEl = document.getElementById('q-score');
+  scoreEl.style.display = 'block';
+  const pct = Math.round(quizScore / quizTotal * 100);
+  document.getElementById('q-final-score').textContent = `${quizScore} / ${quizTotal}`;
+  let verdict = '';
+  if (pct >= 90) verdict = '🌟 Outstanding! You have excellent command of this material.';
+  else if (pct >= 75) verdict = '✨ Great work! A few concepts to revisit.';
+  else if (pct >= 60) verdict = '👍 Good progress — keep reviewing the weaker areas.';
+  else verdict = '📚 Keep studying — you\'re building your foundations.';
+  document.getElementById('q-verdict').textContent = verdict;
+  document.getElementById('q-score-live').textContent = `Final: ${quizScore}/${quizTotal}`;
+  document.getElementById('q-bar').style.width = '100%';
+}
+
+function resetQuiz() {
+  document.getElementById('q-score').style.display = 'none';
+  document.getElementById('quiz-active').style.display = 'none';
+  document.getElementById('quiz-setup').style.display = 'block';
+}
+
+// ════════════════════════════════════════
+//  MISTAKES
+// ════════════════════════════════════════
+function renderMistakes() {
+  const container = document.getElementById('mistakes-container');
+  container.innerHTML = MISTAKES.map(m => `
+    <div class="mistake-card">
+      <h3>⚠️ Mistake ${m.num}: ${m.title}</h3>
+      <div class="mistake-section">
+        <div class="mistake-label">Why it happens</div>
+        <div class="why-text">${m.why}</div>
+      </div>
+      <div class="mistake-section">
+        <div class="mistake-label">Correction</div>
+        <div class="correction-text">${m.correction}</div>
+      </div>
+    </div>
+  `).join('');
+}
+
+// ════════════════════════════════════════
+//  TIMELINE
+// ════════════════════════════════════════
+function renderTimeline() {
+  const container = document.getElementById('timeline-container');
+  container.innerHTML = TIMELINE_DATA.map((row, i) => `
+    <div class="timeline-row">
+      <div class="tl-age">${row[0]}</div>
+      <div class="tl-milestone">${row[1]}</div>
+      <div class="tl-sig">${row[2]}</div>
+    </div>
+  `).join('');
+}
+
+// ════════════════════════════════════════
+//  COMPARISONS
+// ════════════════════════════════════════
+function renderCompare() {
+  const container = document.getElementById('compare-container');
+  container.innerHTML = `<div style="overflow-x:auto"><table class="compare-table">
+    <thead><tr><th>Concept Pair</th><th>Concept A</th><th>Concept B</th><th>Exam Discriminator</th></tr></thead>
+    <tbody>
+    ${COMPARE_DATA.map(r => `<tr>
+      <td style="font-weight:600;min-width:160px">${r.pair}</td>
+      <td>${r.a}</td>
+      <td>${r.b}</td>
+      <td style="color:var(--rust)">${r.disc}</td>
+    </tr>`).join('')}
+    </tbody>
+  </table></div>`;
+}
+
+// ════════════════════════════════════════
+//  INIT
+// ════════════════════════════════════════
+renderCards(CARDS);
+renderMistakes();
+renderTimeline();
+renderCompare();
+</script>
+</body>
+</html>
